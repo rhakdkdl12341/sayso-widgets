@@ -1,8 +1,0 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Serif+KR:wght@400;600&family=Pinyon+Script&display=swap"><link rel="stylesheet" href="theme.css"><script src="w.js"></script><title>Calendar</title><style>.in{justify-content:flex-start;padding-top:2cqmin}
-.mo{font-family:var(--hand);font-size:20cqmin;line-height:1.05;color:var(--hi)}.yr{font-size:6cqmin;letter-spacing:.4em;color:var(--sub);font-weight:600;margin-bottom:2cqmin}
-.g{display:grid;grid-template-columns:repeat(7,1fr);width:100%;flex:1;align-items:center;justify-items:center}
-.g b{font-size:5.5cqmin;color:var(--sub);font-weight:600}.g span{font-size:7.6cqmin;width:11cqmin;height:11cqmin;line-height:11cqmin;border-radius:50%;font-weight:600}
-.g span.t{background:var(--ac);color:#fff}.g span.s{color:var(--ac)}</style></head><body><script>
-shell('<div class="mo" id="mo"></div><div class="yr" id="yr"></div><div class="g" id="g"></div>',sticker(IC.cal,'width:22%;left:1%;bottom:1%;transform:rotate(-10deg)'));
-var n=now(),y=n.getFullYear(),m=n.getMonth();mo.textContent=MON[m];yr.textContent=y;var s=DOW.map(function(d){return '<b>'+d[0]+'</b>'}).join(''),f=new Date(y,m,1).getDay(),L=new Date(y,m+1,0).getDate();
-for(var i=0;i<f;i++)s+='<i></i>';for(i=1;i<=L;i++)s+='<span class="'+(i==n.getDate()?'t':(f+i-1)%7==0?'s':'')+'">'+i+'</span>';g.innerHTML=s</script></body></html>
