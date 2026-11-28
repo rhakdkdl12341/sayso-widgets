@@ -1,0 +1,46 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>sayso widget</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff3f5;--card:#fff;--ac:#e98ba4;--ac2:#f7c6d3;--tx:#7b4b58;--mu:#b9919b;--ln:#f6d7df}
+.antique{--bg:#f5ecdc;--card:#fffaf0;--ac:#a77a43;--ac2:#e6d2ae;--tx:#5a4430;--mu:#a08a6c;--ln:#e8dabd}
+.xmas{--bg:#f7efe6;--card:#fffdf8;--ac:#b8333c;--ac2:#cfe0cf;--tx:#3d4a3a;--mu:#8f9a86;--ln:#ecdccb}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);font-family:'Gowun Dodum',sans-serif;color:var(--tx);overflow:hidden}
+body{padding:4vmin}#r{width:100%;height:100%}
+.c{position:relative;width:100%;height:100%;background:var(--card);border:2px solid var(--ln);border-radius:7vmin;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5vmin;padding:6vmin;box-shadow:0 2vmin 0 var(--ln)}
+.stk{position:absolute;width:22vmin;height:22vmin;object-fit:contain;filter:drop-shadow(0 1vmin 1vmin rgba(0,0,0,.12))}
+.serif{font-family:'Playfair Display',serif}
+.t{font-size:22vmin;line-height:1;letter-spacing:-.5vmin}.t small{font-size:8vmin;color:var(--mu);margin-left:1vmin}
+.d{font-size:6vmin;color:var(--mu)}
+.pill{background:var(--ac2);color:var(--tx);border-radius:99vmin;padding:2.4vmin 7vmin;font-size:7vmin;font-weight:700;text-align:center;line-height:1.15}
+.pill b{display:block;font-size:10vmin;color:var(--ac)}.pill span{font-size:4.6vmin;font-weight:400;color:var(--tx);opacity:.8}
+.ph{padding:0;justify-content:flex-start;overflow:hidden;gap:0}
+.ph .img{width:100%;height:58%;background:center/cover}
+.ph .bot{flex:1;display:flex;align-items:center;gap:5vmin;padding:0 7vmin;width:100%}
+.ph .n{font-size:24vmin;color:var(--ac);line-height:1}.ph .m{font-size:6vmin;line-height:1.45}.ph .m em{display:block;color:var(--mu);font-style:normal;font-size:5vmin}
+.h{font-size:7vmin;font-weight:700;align-self:flex-start;display:flex;align-items:center;gap:2vmin}.h img{width:9vmin;height:9vmin;object-fit:contain}
+.bar{width:100%;height:6vmin;border-radius:9vmin;background:var(--ln);overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);border-radius:9vmin}
+.row{width:100%;display:flex;justify-content:space-between;font-size:5.4vmin;color:var(--mu)}
+.st{display:grid;grid-template-columns:repeat(7,1fr);gap:1.6vmin;width:100%}
+.st button{aspect-ratio:1;border-radius:50%;border:.8vmin dashed var(--ac);background:none;font:inherit;font-size:4.4vmin;color:var(--mu);cursor:pointer;display:grid;place-items:center;overflow:hidden}
+.st button.on{border:none;background:var(--ac2)}.st button.on img{width:85%;height:85%;object-fit:contain}
+.cal{width:100%;display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:5vmin;row-gap:1.2vmin}
+.cal .w{color:var(--mu);font-size:4.2vmin}.cal .td{background:var(--ac);color:#fff;border-radius:50%;aspect-ratio:1;display:grid;place-items:center}
+.mo{font-size:11vmin;color:var(--ac);font-style:italic}
+</style></head><body><div id="r"></div>
+<script>
+const q=new URLSearchParams(location.search),T=q.get('t')||'pink',W=q.get('w')||'clock';document.body.className=T;
+const A=`assets/${T}/`,IC={pink:{a:'icon_clock',b:'icon_heart',c:'icon_gift',d:'icon_bow',e:'icon_letter'},antique:{a:'icon_watch',b:'icon_roses',c:'icon_book',d:'icon_brooch',e:'icon_letter'},xmas:{a:'icon_clock',b:'icon_ornament',c:'icon_gift',d:'icon_bow',e:'icon_wreath'}}[T];
+const im=n=>A+IC[n]+'.png',r=document.getElementById('r'),DW='일월화수목금토',MS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const tgt=q.get('dday')||'2027-02-28',lab=q.get('label')||'첫 수익까지',msg=q.get('msg')||'오늘도 천천히, 세이소답게';
+function dday(){const n=new Date();n.setHours(0,0,0,0);const d=Math.round((new Date(tgt+'T00:00')-n)/864e5);return d>0?'D-'+d:d==0?'D-DAY':'D+'+(-d)}
+const P=n=>String(n).padStart(2,'0');
+if(W=='clock'){r.innerHTML=`<div class="c"><img class="stk" src="${im('a')}" style="top:-3vmin;right:-2vmin;transform:rotate(12deg)"><div class="t serif" id="tm"></div><div class="d" id="dt"></div><div class="pill"><b>${dday()}</b><span>${lab}</span></div></div>`;
+ const tick=()=>{const n=new Date();tm.innerHTML=`${P(n.getHours())}:${P(n.getMinutes())}<small>${P(n.getSeconds())}</small>`;dt.textContent=`${n.getMonth()+1}월 ${n.getDate()}일 ${DW[n.getDay()]}요일`};tick();setInterval(tick,1000)}
+else if(W=='photo'){const n=new Date();r.innerHTML=`<div class="c ph"><div class="img" style="background-image:url(${A}cover.jpg)"></div><div class="bot"><div class="n serif">${n.getDate()}</div><div class="m">${msg}<em>${DW[n.getDay()]}요일 · ${MS[n.getMonth()]}</em></div></div><img class="stk" src="${im('d')}" style="top:46%;right:3vmin;width:18vmin;height:18vmin"></div>`}
+else if(W=='cal'){const n=new Date(),y=n.getFullYear(),m=n.getMonth(),f=new Date(y,m,1).getDay(),L=new Date(y,m+1,0).getDate();let h=[...DW].map(x=>`<div class="w">${x}</div>`).join('');for(let i=0;i<f;i++)h+='<div></div>';for(let d=1;d<=L;d++)h+=d==n.getDate()?`<div class="td">${d}</div>`:`<div>${d}</div>`;
+ r.innerHTML=`<div class="c"><img class="stk" src="${im('c')}" style="top:-3vmin;right:-2vmin;width:18vmin;height:18vmin;transform:rotate(10deg)"><div class="mo serif">${MS[m]}</div><div class="cal">${h}</div></div>`}
+else if(W=='week'){const goal=+(q.get('goal')||1000),now=+(q.get('now')||320),pct=Math.min(100,now/goal*100),K='sayso_st_'+T;let s=JSON.parse(localStorage.getItem(K)||'[]');
+ const draw=()=>{r.innerHTML=`<div class="c"><img class="stk" src="${im('b')}" style="top:-3vmin;right:-2vmin;width:18vmin;height:18vmin;transform:rotate(10deg)"><div class="h"><img src="${im('e')}">이번 주 목표</div><div class="row"><span>팔로워</span><span>${now.toLocaleString()} / ${goal.toLocaleString()}</span></div><div class="bar"><i style="width:${pct}%"></i></div><div class="row"><span>업로드 도장</span><span>${s.length} / 7</span></div><div class="st">${[...Array(7)].map((_,i)=>`<button data-i="${i}" class="${s.includes(i)?'on':''}">${s.includes(i)?`<img src="${im('d')}">`:DW[(i+1)%7]}</button>`).join('')}</div></div>`;
+ r.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;s=s.includes(i)?s.filter(x=>x!=i):[...s,i];try{localStorage.setItem(K,JSON.stringify(s))}catch(e){};draw()})};draw()}
+</script></body></html>
