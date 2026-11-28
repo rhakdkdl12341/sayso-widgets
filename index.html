@@ -1,0 +1,43 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>세이소 노션 꾸미기 팩</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@400;600&family=Pinyon+Script&display=swap">
+<style>
+:root{--bg:#efe4cf;--ink:#5a3d22;--sub:#9a7a52;--ac:#a67c3d;--soft:#f3ead8;--line:#dcc9a4;--page:#fffdf8}
+[data-t=pink]{--bg:#fdecf1;--ink:#b0506f;--sub:#c98a9c;--ac:#ef9db4;--soft:#ffeef3;--line:#f6cdd8;--page:#fffafc}
+[data-t=xmas]{--bg:#ece3d3;--ink:#7c1b27;--sub:#5d7552;--ac:#a52a35;--soft:#f4ece0;--line:#dccbb0;--page:#fffbf5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Serif KR','AppleMyungjo','Noto Serif CJK KR',Georgia,serif;transition:background .4s}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);padding:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.top button{font:inherit;font-size:15px;padding:8px 14px 8px 8px;border-radius:99px;border:1px solid var(--line);background:#fffa;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:6px}
+.top button img{width:30px;height:30px}.top button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.page{max-width:1000px;margin:18px auto 50px;background:var(--page);border-radius:16px;overflow:hidden;box-shadow:0 12px 40px #0002}
+.cover{width:100%;aspect-ratio:5/2;object-fit:cover;display:block}
+.in{padding:0 clamp(16px,5vw,56px) 40px;position:relative}
+.pic{width:130px;height:130px;margin-top:-70px;display:block;filter:drop-shadow(0 6px 8px #0003)}
+h1{font-size:clamp(26px,4.4vw,38px);margin:4px 0 0;font-weight:600}.h1s{font-family:'Pinyon Script',cursive;font-size:30px;color:var(--ac);margin:0 0 6px}
+.call{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px;display:flex;gap:10px;align-items:center;margin:14px 0 18px}.call img{width:40px}
+.row{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}.row iframe{width:100%;aspect-ratio:1;border:0;display:block}
+.row.two{grid-template-columns:repeat(2,1fr);max-width:640px;margin:0 auto}
+h2{font-size:21px;margin:30px 0 10px;display:flex;align-items:center;gap:8px;font-weight:600}h2 img{width:46px;height:46px;margin:-6px 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--sub);font-weight:400;font-size:13px}
+.tag{display:inline-block;padding:3px 10px;border-radius:6px;background:var(--soft);font-size:12.5px}.tag.d{background:var(--ac);color:#fff}
+.icons{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}.icons img{width:100%}
+.note{font-size:13px;color:var(--sub);text-align:center;line-height:1.8;margin:0 16px 40px}
+@media(max-width:700px){.row{grid-template-columns:repeat(2,1fr)}.row.two{grid-template-columns:1fr 1fr}.icons{grid-template-columns:repeat(5,1fr)}.page{margin:10px 6px 40px}.pic{width:100px;height:100px;margin-top:-54px}}
+</style></head><body data-t="pink">
+<div class="top"><button data-t="antique"><img src="assets/antique/icon_watch.png" alt="">앤틱</button><button data-t="pink" class="on"><img src="assets/pink/icon_bow.png" alt="">핑크빛</button><button data-t="xmas"><img src="assets/xmas/icon_tree.png" alt="">크리스마스</button></div>
+<div class="page" id="pg"></div>
+<p class="note">테마마다 AI로 만든 커버 1장 · 소품 스티커 9종 · 액자 1장 · 위젯 5종이 들어 있어요.<br>도장판은 눌러서 찍을 수 있어요.</p>
+<script>
+var P={antique:{pic:'watch',sub:'Antique Journal',call:'letter',h:['book','roses','teacup','key'],icons:['watch','letter','key','mirror','roses','book','camera','teacup','brooch']},
+pink:{pic:'bow',sub:'Pink Ribbon',call:'letter',h:['clock','heart','gift','perfume'],icons:['bow','letter','clock','heart','shell','camera','gift','slippers','perfume']},
+xmas:{pic:'wreath',sub:'Merry Christmas',call:'letter',h:['tree','gingerbread','gift','ornament'],icons:['bow','gingerbread','candycane','tree','wreath','gift','clock','letter','ornament']}};
+function render(t){document.body.dataset.t=t;var a='assets/'+t+'/',p=P[t],i=function(n){return a+'icon_'+n+'.png'},w=function(n,q){return '<iframe loading="lazy" title="'+n+'" src="w/'+n+'.html?t='+t+(q||'')+'"></iframe>'};
+document.querySelectorAll('.top button').forEach(function(b){b.classList.toggle('on',b.dataset.t==t)});
+pg.innerHTML='<img class="cover" src="'+a+'cover.jpg" alt=""><div class="in"><img class="pic" src="'+i(p.pic)+'" alt=""><h1>크리에이터 대시보드</h1><p class="h1s">'+p.sub+'</p>'
++'<div class="call"><img src="'+i(p.call)+'" alt=""><span>오늘 할 일 · 릴스 4편 스토리보드 확인하기</span></div>'
++'<div class="row">'+w('clock')+w('calendar')+w('dday')+'</div>'
++'<h2><img src="'+i(p.h[0])+'" alt="">콘텐츠 캘린더</h2><table><tr><th>제목</th><th>상태</th><th>업로드일</th></tr><tr><td>강아지 카메라 무빙</td><td><span class="tag d">업로드 완료</span></td><td>11월 28일</td></tr><tr><td>노션 대시보드 만들기</td><td><span class="tag">제작 중</span></td><td>12월 2일</td></tr><tr><td>노션 꾸미기 3종</td><td><span class="tag">아이디어</span></td><td>12월 5일</td></tr></table>'
++'<h2><img src="'+i(p.h[1])+'" alt="">이번 주 목표</h2><div class="row two">'+w('goal')+w('stamp','&demo=1101000')+'</div>'
++'<h2><img src="'+i(p.h[2])+'" alt="">협업·정산</h2><table><tr><th>브랜드</th><th>진행</th><th>마감</th></tr><tr><td>(예시) 브랜드 A</td><td><span class="tag">문의 받음</span></td><td>12월 10일</td></tr><tr><td>(예시) 브랜드 B</td><td><span class="tag d">입금 완료</span></td><td>11월 30일</td></tr></table>'
++'<h2><img src="'+i(p.h[3])+'" alt="">스티커 9종</h2><div class="icons">'+p.icons.map(function(n){return '<img src="'+i(n)+'" alt="'+n+'">'}).join('')+'</div></div>'}
+document.querySelector('.top').onclick=function(e){var b=e.target.closest('button');if(b)render(b.dataset.t)};render('pink');
+</script></body></html>

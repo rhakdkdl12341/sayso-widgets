@@ -1,0 +1,18 @@
+세이소 노션 꾸미기 팩 (앤틱 · 핑크빛 · 크리스마스)
+
+[들어 있는 것]
+assets/테마이름/ : 커버 1장(JPG), 소품 스티커 9종, 액자 1장 (PNG, 배경 투명)
+w/ : 위젯 5종 (시계, 달력, D-day, 목표 바, 업로드 도장판)
+index.html : 3가지 테마 미리보기
+
+[노션에 넣는 법]
+1. 커버: 노션 페이지 위쪽 "커버 추가" > 업로드 > cover.png
+2. 아이콘: "아이콘 추가" > 업로드 > icon_*.png
+3. 스티커·액자: 페이지에 PNG 이미지를 끌어다 놓기
+4. 위젯: 위젯 주소를 복사해서 노션에 붙여넣고 "임베드" 선택
+
+[위젯 주소 옵션]
+테마: ?t=antique / ?t=pink / ?t=xmas
+D-day: dday.html?t=pink&date=2027-02-28&label=첫 수익까지
+목표 바: goal.html?t=pink&now=370&goal=1000&label=팔로워 목표
+시계 모양: clock.html?t=pink&style=analog (또는 digital)
