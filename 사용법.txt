@@ -1,18 +1,49 @@
 세이소 노션 꾸미기 팩 (앤틱 · 핑크빛 · 크리스마스)
 
 [들어 있는 것]
-assets/테마이름/ : 커버 1장(JPG), 소품 스티커 9종, 액자 1장 (PNG, 배경 투명)
-w/ : 위젯 5종 (시계, 달력, D-day, 목표 바, 업로드 도장판)
-index.html : 3가지 테마 미리보기
+assets/테마이름/ : 커버 1장(cover.jpg), 소품 스티커 9종, 액자 1장(frame.png, 배경 투명)
+k.html : 위젯 4종 — ① 시계+D-day ② 포토 카드 ③ 달력 ④ 주간 목표·업로드 도장판
+index.html : 3가지 테마 미리보기 (테마 버튼을 누르면 위젯까지 같이 바뀜)
 
 [노션에 넣는 법]
-1. 커버: 노션 페이지 위쪽 "커버 추가" > 업로드 > cover.png
-2. 아이콘: "아이콘 추가" > 업로드 > icon_*.png
+1. 커버: 노션 페이지 위쪽 "커버 추가" > 업로드 > assets/테마이름/cover.jpg
+2. 아이콘: "아이콘 추가" > 업로드 > assets/테마이름/icon_*.png
 3. 스티커·액자: 페이지에 PNG 이미지를 끌어다 놓기
-4. 위젯: 위젯 주소를 복사해서 노션에 붙여넣고 "임베드" 선택
+4. 위젯: 아래 [위젯 주소]에서 원하는 주소를 복사해 노션에 붙여넣고 "임베드" 선택
 
-[위젯 주소 옵션]
-테마: ?t=antique / ?t=pink / ?t=xmas
-D-day: dday.html?t=pink&date=2027-02-28&label=첫 수익까지
-목표 바: goal.html?t=pink&now=370&goal=1000&label=팔로워 목표
-시계 모양: clock.html?t=pink&style=analog (또는 digital)
+[위젯 주소]
+기본 주소
+https://rhakdkdl12341.github.io/sayso-widgets/k.html?t=pink
+
+테마 (t)
+t=pink      핑크빛 (기본값)
+t=antique   앤틱
+t=xmas      크리스마스
+
+종류 (w) — w를 빼면 시계가 뜸
+1) 시계 + D-day : w=clock
+https://rhakdkdl12341.github.io/sayso-widgets/k.html?t=pink&w=clock&dday=2027-02-28&label=첫 수익까지
+   dday  : D-day 날짜 YYYY-MM-DD (기본 2027-02-28)
+   label : D-day 아래 문구 (기본 첫 수익까지)
+
+2) 포토 카드 : w=photo
+https://rhakdkdl12341.github.io/sayso-widgets/k.html?t=pink&w=photo&msg=오늘도 천천히, 세이소답게
+   msg   : 카드에 넣을 문구 (기본 오늘도 천천히, 세이소답게)
+   오늘 날짜와 요일은 자동으로 들어가고, 사진은 assets/테마이름/cover.jpg를 그대로 씀
+
+3) 달력 : w=cal
+https://rhakdkdl12341.github.io/sayso-widgets/k.html?t=xmas&w=cal
+   이번 달 달력이 뜨고 오늘 날짜가 동그라미로 표시됨
+
+4) 주간 목표 + 업로드 도장판 : w=week
+https://rhakdkdl12341.github.io/sayso-widgets/k.html?t=antique&w=week&now=320&goal=1000
+   now   : 지금 수치 (기본 320)
+   goal  : 목표 수치 (기본 1000)
+   도장판은 위젯을 눌러서 직접 찍을 수 있고, 테마별로 브라우저에 저장됨
+   (시크릿 모드이거나 캐시를 지우면 도장이 초기화됨)
+
+[주소 만들 때 주의]
+- 파라미터는 ?로 시작하고 &로 이어 붙임. t=, w= 는 소문자
+- 테마만 바꾸고 싶으면 t= 값만 바꾸면 됨
+- 한글·공백이 들어간 문구는 그대로 붙여도 브라우저가 알아서 인코딩함 (안 되면 %20 으로 바꾸기)
+- 예전 안내에 있던 w/ 폴더의 clock.html, calendar.html, dday.html, goal.html, stamp.html 은 더 이상 없음 → 모두 위 k.html 주소로 바뀜
