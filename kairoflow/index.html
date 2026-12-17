@@ -314,8 +314,8 @@ This calculator is a model, not tax or legal advice. No signup, no tracking, no 
         return {
           platform: total * 0.08 + 0.40,
           intl: 0,
-          // 1% FX applies to creators paid out outside the US.
-          payout: ctx.nonUS ? total * 0.01 : 0,
+          // 1% FX on the payout itself, for creators paid outside the US.
+          fxRate: ctx.nonUS ? 0.01 : 0,
           monthly: 0
         };
       }
@@ -360,11 +360,15 @@ This calculator is a model, not tax or legal advice. No signup, no tracking, no 
 
     return PLATFORMS.map(function (p) {
       var f = p.calc(total, ctx);
-      var feesOnly = f.platform + (f.intl || 0) + (f.payout || 0);
+      var intl = f.intl || 0;
+      // Net before any payout conversion, then the conversion fee on that amount.
+      var netBefore = p.mor
+        ? total - tax - f.platform - intl          // MoR keeps and remits the tax
+        : price - f.platform - intl;                // you file and remit the tax yourself
+      var payout = f.fxRate ? Math.max(netBefore, 0) * f.fxRate : (f.payout || 0);
 
-      var netPer = p.mor
-        ? total - tax - feesOnly                 // MoR keeps and remits the tax
-        : price - feesOnly;                      // you file and remit the tax yourself
+      var feesOnly = f.platform + intl + payout;
+      var netPer = netBefore - payout;
 
       // Fee shown to the reader = what the platform keeps, never the tax it remits.
       var feePer = feesOnly;
@@ -398,7 +402,8 @@ This calculator is a model, not tax or legal advice. No signup, no tracking, no 
       out.push("Tax kept and remitted by the platform: <b>" + money(total - o.price) + "</b>");
       out.push("Platform fee: <b>" + money(r.parts.platform) + "</b>");
       if (r.parts.intl) out.push("International card surcharge: <b>" + money(r.parts.intl) + "</b>");
-      if (r.parts.payout) out.push("Payout / FX fee: <b>" + money(r.parts.payout) + "</b>");
+      var payout = r.feePer - r.parts.platform - (r.parts.intl || 0);
+      if (payout > 0.001) out.push("Payout / FX fee: <b>" + money(payout) + "</b>");
     } else {
       out.push("<b>You</b> register for and remit " + money(total - o.price) + " of tax yourself");
       out.push("Processing fee: <b>" + money(r.parts.platform) + "</b>");
