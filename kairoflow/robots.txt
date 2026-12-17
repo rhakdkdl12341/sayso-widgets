@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rhakdkdl12341.github.io/sayso-widgets/kairoflow/sitemap.xml
