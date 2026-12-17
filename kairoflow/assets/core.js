@@ -184,7 +184,7 @@
         '<td class="num">' + money(r.effectivePer) + '</td>' +
         '<td class="num"><b>' + money(r.monthly) + '</b></td>' +
         '<td><div class="bar"><i style="width:' + Math.max(4, Math.round(r.share * 100)) + '%"></i></div>' +
-          '<small style="color:#6b7280">' + (r.share * 100).toFixed(1) + '% of price</small></td>' +
+          '<small style="color:#6b7280">' + (r.share * 100).toFixed(1) + '%</small></td>' +
         '</tr>';
     }).join("");
 
