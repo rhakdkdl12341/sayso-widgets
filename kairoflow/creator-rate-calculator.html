@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator Rate Calculator 2026 — What to charge brands (YouTube, TikTok, Instagram, Newsletter)</title>
+<meta name="description" content="Work out what to charge for a sponsored video, Reel, TikTok or newsletter placement, then model what you actually earn per month from ads, sponsorships and affiliate links. Free, no signup.">
+<link rel="canonical" href="https://rhakdkdl12341.github.io/sayso-widgets/kairoflow/creator-rate-calculator.html">
+<meta property="og:title" content="Creator Rate Calculator — what to charge brands in 2026">
+<meta property="og:description" content="Rate card, usage rights, exclusivity and effective CPM — plus a monthly income simulator for ads, sponsorships and affiliate.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --ink:#12141a; --muted:#6b7280; --line:#e6e8ee; --bg:#fbfbfd; --card:#fff;
+    --accent:#1f6feb; --accent-soft:#eef4ff; --good:#0f9d58; --warn:#b45309;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);padding-bottom:86px;
+    font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 60px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+  .brand{font-weight:700;letter-spacing:-.02em;font-size:18px}
+  .brand span{color:var(--accent)}
+  .brand a{color:inherit;text-decoration:none}
+  .badge{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:#fff}
+  h1{font-size:34px;line-height:1.2;letter-spacing:-.03em;margin:0 0 10px}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lede{color:var(--muted);max-width:740px;margin:0 0 24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .grid{display:grid;grid-template-columns:1fr;gap:22px}
+  @media(min-width:860px){.grid{grid-template-columns:340px 1fr}}
+  label{display:block;font-size:13px;font-weight:600;color:#374151;margin:14px 0 6px}
+  label:first-child{margin-top:0}
+  input[type=number],select,input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;color:var(--ink);font-family:inherit}
+  input[type=range]{width:100%}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .hint{font-size:12px;color:var(--muted);margin-top:6px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  tr.best td{background:var(--accent-soft)}
+  tr.sel td{box-shadow:inset 3px 0 0 var(--accent)}
+  .bar{height:7px;border-radius:99px;background:#eceef4;overflow:hidden;min-width:50px}
+  .bar i{display:block;height:100%;background:var(--accent)}
+  .pill{font-size:11px;padding:2px 7px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .pill.hi{background:#f0fdf4;color:#166534;border-color:#bbf7d0}
+  .pill.lo{background:#fff7ed;color:#9a3412;border-color:#fed7aa}
+  .breakdown{margin-top:16px;font-size:14px;color:var(--muted)}
+  .breakdown b{color:var(--ink)}
+  .tabs{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+  .tab{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600;color:#374151;cursor:pointer}
+  .tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .panel{display:none}.panel.on{display:block}
+  .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+  .kpi div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+  .kpi small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+  .kpi b{font-size:20px;letter-spacing:-.02em}
+  .quote{font-size:30px;font-weight:700;letter-spacing:-.03em;margin:2px 0 4px}
+  .quote small{font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0}
+  footer{margin-top:34px;font-size:12px;color:var(--muted);line-height:1.7}
+  footer b{color:#374151}
+  .note{font-size:12px;color:var(--warn);margin-top:10px}
+  .cta{margin-top:26px;background:linear-gradient(180deg,#fff,#f7f9ff);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .cta h3{margin:0 0 7px;font-size:17px}
+  .cta h3 .price{background:var(--ink);color:#fff;border-radius:999px;font-size:12px;padding:3px 9px;margin-left:8px;vertical-align:2px}
+  .cta p{margin:0 0 14px;color:var(--muted);font-size:14px}
+  form.cap{display:flex;gap:8px;flex-wrap:wrap}
+  form.cap input[type=email]{flex:1 1 220px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:15px;font-family:inherit}
+  .btn{background:var(--ink);color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  /* sticky bottom offer bar */
+  .bar-fix{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.96);
+    backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px;
+    display:flex;align-items:center;gap:12px;justify-content:center;font-size:13px;flex-wrap:wrap}
+  .bar-fix b{letter-spacing:-.01em}
+  .bar-fix .tag{font-size:11px;background:var(--accent-soft);color:#1e40af;border-radius:999px;padding:2px 8px;border:1px solid #dbe7ff}
+  .side{margin-top:14px;font-size:13px;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
+  .side b{color:var(--ink)}
+  .flags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .flagread{font-size:12px;color:#374151;background:#f6f7fb;border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+  @media(max-width:520px){h1{font-size:27px}.kpi{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><a href="./">KairoFlow<span>Lab</span></a></div>
+    <div class="badge">Free tool · no signup · runs in your browser</div>
+  </header>
+
+  <h1>What should you <em>charge</em> for a sponsored post?</h1>
+  <p class="lede">Follower count is the worst way to price a sponsorship and the one brands quote most. This builds a rate from the five things that actually move the number — reach, engagement against benchmark, audience country, niche, and the rights the brand is asking for — then shows what that deal is worth per 1,000 real views. Every value is editable: your dashboard beats any benchmark.</p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-panel="p-rate" role="tab">1 · Rate card</button>
+    <button class="tab" data-panel="p-income" role="tab">2 · Income simulator</button>
+  </div>
+
+  <!-- ================= PANEL 1 ================= -->
+  <section class="panel on" id="p-rate">
+    <div class="grid">
+      <div class="card">
+        <label for="plat">Platform &amp; format base</label>
+        <select id="plat"></select>
+
+        <label for="reachIn">Audience size <span id="reachUnit" class="hint" style="display:inline">(followers)</span></label>
+        <input id="reachIn" type="number" value="48000" min="500" step="500">
+
+        <label for="eng">Engagement rate on a normal post (%)</label>
+        <input id="eng" type="number" value="4.2" min="0.1" max="40" step="0.1">
+        <div class="hint" id="engBench">Benchmark for this platform: <b>—</b></div>
+
+        <label for="niche">Niche</label>
+        <select id="niche">
+          <option value="1.50">Finance / investing — 1.50×</option>
+          <option value="1.45">B2B · SaaS · tech — 1.45×</option>
+          <option value="1.25">AI · productivity tools — 1.25×</option>
+          <option value="1.20">Health &amp; fitness — 1.20×</option>
+          <option value="1.15">Beauty &amp; skincare — 1.15×</option>
+          <option value="1.10">Education — 1.10×</option>
+          <option value="1.00" selected>Food &amp; drink — 1.00×</option>
+          <option value="0.95">Travel — 0.95×</option>
+          <option value="0.90">Lifestyle · home — 0.90×</option>
+          <option value="0.70">Gaming · entertainment — 0.70×</option>
+        </select>
+
+        <label for="geo">Where the audience actually is</label>
+        <select id="geo">
+          <option value="1.00" selected>US · Canada · UK · Australia — 1.00×</option>
+          <option value="0.82">Western Europe — 0.82×</option>
+          <option value="0.75">Gulf (UAE, Saudi) — 0.75×</option>
+          <option value="0.62">Japan · Korea · Singapore — 0.62×</option>
+          <option value="0.50">Rest of Asia — 0.50×</option>
+          <option value="0.45">Latin America — 0.45×</option>
+          <option value="0.40">Africa · other — 0.40×</option>
+        </select>
+
+        <label for="fmt">Deliverable</label>
+        <select id="fmt">
+          <option value="1.00">Full dedicated piece — 1.00×</option>
+          <option value="0.55">60–90 s integration — 0.55×</option>
+          <option value="0.32">30 s mention — 0.32×</option>
+          <option value="0.70">Carousel / roundup — 0.70×</option>
+          <option value="0.25">Story burst (3–5 frames) — 0.25×</option>
+        </select>
+
+        <label for="usage">Usage rights the brand wants</label>
+        <select id="usage">
+          <option value="1.00">Organic only, no rights — 1.00×</option>
+          <option value="1.30">Paid ads, 3 months — 1.30×</option>
+          <option value="1.50">Paid ads, 6 months — 1.50×</option>
+          <option value="1.80">Paid ads, 12 months — 1.80×</option>
+          <option value="2.20">Perpetual / global — 2.20×</option>
+        </select>
+
+        <label for="excl">Exclusivity</label>
+        <select id="excl">
+          <option value="1.00" selected>None (category open) — 1.00×</option>
+          <option value="1.20">30 days, same category — 1.20×</option>
+          <option value="1.35">90 days, same category — 1.35×</option>
+          <option value="1.50">6 months — 1.50×</option>
+        </select>
+
+        <div class="side">Brands ask for rights and exclusivity quietly and pay for them loudly. If the brief says “we may run this as an ad for a year, and you can’t mention a competitor,” you are selling three things, not one post.</div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:600">Your rate for this brief</div>
+        <div class="quote" id="qMid">$0</div>
+        <div class="hint" id="qRange">Range —</div>
+
+        <div class="kpi" style="margin-top:18px">
+          <div><small>Floor — walk away below</small><b id="kFloor">$0</b></div>
+          <div><small>Ask</small><b id="kAsk">$0</b></div>
+          <div><small>Cost per 1,000 views</small><b id="kCpm">$0</b></div>
+        </div>
+
+        <div class="breakdown" id="bd">—</div>
+        <div class="flags" id="flags"></div>
+
+        <h3 style="font-size:15px;margin:22px 0 4px">Same audience, other platforms</h3>
+        <p class="hint" style="margin:0 0 10px">What the identical reach, engagement and niche is worth elsewhere — useful when a brand offers a bundle.</p>
+        <table id="cmp">
+          <thead><tr><th>Platform</th><th class="num">Rate</th><th class="num">Per 1k views</th><th>Fit</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PANEL 2 ================= -->
+  <section class="panel" id="p-income">
+    <div class="grid">
+      <div class="card">
+        <label for="views">Video views / impressions per month</label>
+        <input id="views" type="number" value="320000" min="0" step="1000">
+
+        <label for="rpm">Platform ad RPM (per 1,000 views, USD)</label>
+        <input id="rpm" type="number" value="3.8" min="0" step="0.1">
+        <div class="hint">Replace with the number in your own dashboard — it varies 5–10× by country and topic.</div>
+
+        <label for="deals">Sponsorships per month</label>
+        <input id="deals" type="number" value="2" min="0" step="1">
+
+        <label for="dealRate">Average rate per deal (USD)</label>
+        <input id="dealRate" type="number" value="1200" min="0" step="50">
+        <div class="hint"><button class="btn ghost" type="button" id="syncRate" style="padding:5px 10px;font-size:12px;margin-top:2px">Use my rate card →</button></div>
+
+        <div class="row2">
+          <div>
+            <label for="clicks">Affiliate clicks / month</label>
+            <input id="clicks" type="number" value="2400" min="0" step="100">
+          </div>
+          <div>
+            <label for="conv">Click → sale (%)</label>
+            <input id="conv" type="number" value="3.5" min="0" step="0.1">
+          </div>
+        </div>
+        <div class="row2">
+          <div>
+            <label for="aov">Average order (USD)</label>
+            <input id="aov" type="number" value="64" min="0" step="1">
+          </div>
+          <div>
+            <label for="comm">Commission (%)</label>
+            <input id="comm" type="number" value="8" min="0" step="0.5">
+          </div>
+        </div>
+
+        <div class="row2">
+          <div>
+            <label for="psales">Own product sales / month</label>
+            <input id="psales" type="number" value="6" min="0" step="1">
+          </div>
+          <div>
+            <label for="pprice">Product price (USD)</label>
+            <input id="pprice" type="number" value="29" min="0" step="1">
+          </div>
+        </div>
+
+        <label for="pfee">Payment fee on product sales</label>
+        <select id="pfee">
+          <option value="0.0795">MoR 5% + $0.50 (Polar / Lemon Squeezy)</option>
+          <option value="0.079">MoR 8% (marketplace)</option>
+          <option value="0.059">Gumroad direct — 10% + $0.50, card incl.</option>
+          <option value="0">Ignore fees</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <div class="kpi">
+          <div><small>Net / month</small><b id="iTotal">$0</b></div>
+          <div><small>Net / year</small><b id="iYear">$0</b></div>
+          <div><small>Effective RPM</small><b id="iRpm">$0</b></div>
+        </div>
+        <table>
+          <thead><tr><th>Stream</th><th class="num">Per month</th><th class="num">Share</th><th>Weight</th></tr></thead>
+          <tbody id="itbl"></tbody>
+        </table>
+        <div class="breakdown" id="imsg"></div>
+        <p class="note">Effective RPM counts <b>all</b> income against your views. If it sits under the platform’s ad RPM, the extra streams are decoration — the audience is not being monetised beyond ads.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= OFFER ================= -->
+  <div class="cta" id="offer">
+    <h3>KairoFlow Lab — AI Content &amp; Affiliate Growth OS<span class="price">$19 early bird</span></h3>
+    <p>The tool you just used is one of five, and it is the one that needs your numbers. The OS is the rest: the 40-prompt content workflow, the sponsorship outreach templates that get a rate instead of a “we’ll send product”, the affiliate program comparison sheet and the weekly tracker. \$19 for the first 50 copies, \$29 after. Buy once, keep the updates.</p>
+    <form class="cap" id="cap">
+      <input type="email" id="email" placeholder="you@example.com" required aria-label="Email">
+      <button class="btn" type="submit">Send me the \$19 link</button>
+      <a class="btn ghost" href="./index.html">Compare platform fees →</a>
+    </form>
+    <div class="hint" id="capmsg"></div>
+  </div>
+
+  <footer>
+    <p><b>How the rate is built:</b> audience size ÷ 1,000 × platform base CPM × engagement factor × niche × audience country × deliverable × usage rights × exclusivity. The engagement factor is <span style="font-family:ui-monospace,monospace">(your rate ÷ platform benchmark)^0.6</span>, capped at 0.6–1.8×, so an unusually engaged small account is rewarded without tripling the price.</p>
+    <p><b>On the numbers:</b> base CPMs, engagement benchmarks and country factors are planning ranges assembled from public creator-economy rate surveys and platform payout documentation, not published rate cards, and they are not a quote or a promise. Platforms change payouts constantly; brands pay for outcomes, not followers. Use this to open a conversation with a number in hand, then replace every input with what your own dashboard and your last three deals tell you.</p>
+    <p>No signup, no tracking, no data leaves your browser. Rates in USD. © 2026 KairoFlow Lab · an independent studio</p>
+  </footer>
+</div>
+
+<div class="bar-fix">
+  <b>KairoFlow Lab — AI Content &amp; Affiliate Growth OS</b>
+  <span class="tag">$19 early bird · 50 copies</span>
+  <a class="btn" href="#offer" style="padding:7px 13px;font-size:13px">See what’s inside</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- Platform model ----------------------------------------------------
+     cpm   = planning rate per 1,000 audience units for a dedicated piece
+     bench = typical engagement rate (%) used to sanity-check the input
+     reach = share of audience that actually sees one post (0-1)          */
+  var PLATFORMS = [
+    {id:"youtube",   name:"YouTube — long-form",      unit:"subscribers", cpm:26, bench:4.0,  reach:0.75},
+    {id:"shorts",    name:"YouTube Shorts",           unit:"subscribers", cpm:9,  bench:6.0,  reach:0.80},
+    {id:"reel",      name:"Instagram Reel",           unit:"followers",   cpm:15, bench:3.8,  reach:0.55},
+    {id:"igpost",    name:"Instagram feed post",      unit:"followers",   cpm:11, bench:3.2,  reach:0.42},
+    {id:"tiktok",    name:"TikTok video",             unit:"followers",   cpm:9,  bench:5.5,  reach:0.75},
+    {id:"newsletter",name:"Newsletter",               unit:"subscribers", cpm:42, bench:38,   reach:0.36},
+    {id:"podcast",   name:"Podcast",                  unit:"downloads",   cpm:24, bench:0,    reach:0.95},
+    {id:"x",         name:"X / Twitter",              unit:"followers",   cpm:6,  bench:1.0,  reach:0.30},
+    {id:"linkedin",  name:"LinkedIn",                 unit:"followers",   cpm:19, bench:3.0,  reach:0.28}
+  ];
+
+  var $ = function(id){ return document.getElementById(id); };
+  var clamp = function(v,a,b){ return Math.min(b, Math.max(a, v)); };
+
+  function money(n){
+    var v = Math.round(n);
+    var s = String(Math.abs(v));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return "$" + s;
+  }
+  function money2(n){
+    if (n >= 100) return money(n);
+    return "$" + (Math.round(n*100)/100).toFixed(n < 10 ? 2 : 0).replace(/\.00$/,"");
+  }
+  function num(n){ return Number(n).toLocaleString("en-US", {maximumFractionDigits:0}); }
+
+  /* Round to a number a human would actually say out loud */
+  function nice(n){
+    if (n < 100)  return Math.round(n/10)*10;
+    if (n < 1000) return Math.round(n/25)*25;
+    if (n < 5000) return Math.round(n/50)*50;
+    if (n < 20000) return Math.round(n/100)*100;
+    return Math.round(n/500)*500;
+  }
+
+  function rateFor(plat, reachN, eng, niche, geo, fmt, usage, excl){
+    var engMul = 1;
+    if (plat.bench > 0 && eng > 0){
+      engMul = clamp(Math.pow(eng / plat.bench, 0.6), 0.6, 1.8);
+    }
+    var raw = (reachN / 1000) * plat.cpm * engMul * niche * geo * fmt * usage * excl;
+    var mid = nice(raw);
+    return {
+      mid: mid,
+      low: nice(raw * 0.80),
+      high: nice(raw * 1.30),
+      engMul: engMul,
+      raw: raw,
+      // what the brand pays per 1,000 people who actually see it
+      cpmEffective: (reachN * plat.reach) > 0 ? (mid / (reachN * plat.reach)) * 1000 : 0
+    };
+  }
+
+  function populatePlatforms(){
+    var sel = $("plat");
+    PLATFORMS.forEach(function(p){
+      var o = document.createElement("option");
+      o.value = p.id; o.textContent = p.name;
+      sel.appendChild(o);
+    });
+    sel.value = "youtube";
+  }
+
+  function currentInputs(){
+    var plat = PLATFORMS.filter(function(p){ return p.id === $("plat").value; })[0] || PLATFORMS[0];
+    return {
+      plat: plat,
+      reachN: +$("reachIn").value || 0,
+      eng: +$("eng").value || 0,
+      niche: +$("niche").value,
+      geo: +$("geo").value,
+      fmt: +$("fmt").value,
+      usage: +$("usage").value,
+      excl: +$("excl").value
+    };
+  }
+
+  function renderRate(){
+    var i = currentInputs();
+    var r = rateFor(i.plat, i.reachN, i.eng, i.niche, i.geo, i.fmt, i.usage, i.excl);
+
+    $("reachUnit").textContent = "(" + i.plat.unit + ")";
+    $("engBench").innerHTML = i.plat.bench > 0
+      ? "Benchmark for this platform: <b>" + i.plat.bench.toFixed(1) + "%</b> — you are at " +
+        (i.eng / i.plat.bench).toFixed(2) + "× benchmark."
+      : "No public engagement benchmark for this format — the factor stays at 1.00×.";
+
+    $("qMid").innerHTML = money(r.mid) + " <small>for one " + i.plat.name.toLowerCase() + " placement</small>";
+    $("qRange").textContent = "Target range " + money(r.low) + " – " + money(r.high) +
+      " · effective $" + r.cpmEffective.toFixed(2) + " per 1,000 actual views";
+
+    $("kFloor").textContent = money(r.low);
+    $("kAsk").textContent = money(r.high);
+    $("kCpm").textContent = "$" + r.cpmEffective.toFixed(2);
+
+    var lines = [];
+    lines.push("Base: <b>" + num(i.reachN) + "</b> " + i.plat.unit + " ÷ 1,000 × $" + i.plat.cpm + " CPM = " + money((i.reachN/1000)*i.plat.cpm));
+    lines.push("Engagement factor: <b>" + r.engMul.toFixed(2) + "×</b>" +
+      (r.engMul >= 1.75 ? " — capped; a very hot account still gets paid as a hot account, not a unicorn." :
+       r.engMul <= 0.65 ? " — floored; low engagement has a limit on how much it can cost you." : ""));
+    lines.push("Niche " + i.niche.toFixed(2) + "× · audience country " + i.geo.toFixed(2) + "× · deliverable " + i.fmt.toFixed(2) + "×");
+    lines.push("Usage rights " + i.usage.toFixed(2) + "× · exclusivity " + i.excl.toFixed(2) + "× → <b>" + money(r.raw) + "</b> before rounding");
+    $("bd").innerHTML = lines.join("<br>");
+
+    /* context flags */
+    var flags = [];
+    if (i.usage >= 1.8) flags.push(["lo","Paid usage 12 months+ — price it as a licence, not a post."]);
+    if (i.excl >= 1.35) flags.push(["lo","6-month+ exclusivity: it blocks future income. Say what you gave up."]);
+    if (i.fmt <= 0.32) flags.push(["hi","Brands often want a 30 s mention at dedicated-video attention. Hold the multiplier."]);
+    if (i.eng >= i.plat.bench * 1.5 && i.plat.bench > 0) flags.push(["hi","Engagement well above benchmark — lead with that, not follower count."]);
+    if (i.reachN < 10000) flags.push(["lo","Under 10k: the fee is thin. Sell a bundle of 3 posts instead of one."]);
+    if (r.cpmEffective > i.plat.cpm * 1.6) flags.push(["hi","This deal prices above the audience’s street rate — expect negotiation."]);
+    $("flags").innerHTML = flags.map(function(f){
+      return '<span class="flagread"><span class="pill ' + f[0] + '">' +
+        (f[0] === "hi" ? "strength" : "watch") + '</span> ' + f[1] + '</span>';
+    }).join("");
+
+    renderCompare(i, r);
+  }
+
+  function renderCompare(i, mine){
+    var rows = PLATFORMS.map(function(p){
+      var r = rateFor(p, i.reachN, i.eng, i.niche, i.geo, i.fmt, i.usage, i.excl);
+      return {p: p, r: r};
+    }).sort(function(a,b){ return b.r.mid - a.r.mid; });
+
+    var max = Math.max.apply(null, rows.map(function(x){ return x.r.mid; }));
+    var tbody = $("cmp").querySelector("tbody");
+    tbody.innerHTML = "";
+    rows.forEach(function(x){
+      var tr = document.createElement("tr");
+      if (x.p.id === i.plat.id) tr.className = "sel";
+      var fit = x.r.mid === max ? '<span class="pill hi">best pay</span>' :
+                (x.p.id === i.plat.id ? '<span class="pill">your pick</span>' :
+                 '<span class="bar"><i style="width:' + Math.max(4, Math.round(x.r.mid/max*100)) + '%"></i></span>');
+      tr.innerHTML = "<td>" + x.p.name + "</td>" +
+        '<td class="num"><b>' + money(x.r.mid) + "</b></td>" +
+        '<td class="num">$' + x.r.cpmEffective.toFixed(2) + "</td>" +
+        "<td>" + fit + "</td>";
+      tbody.appendChild(tr);
+    });
+  }
+
+  /* ---- Income simulator ------------------------------------------------- */
+  function renderIncome(){
+    var views = +$("views").value || 0;
+    var rpm = +$("rpm").value || 0;
+    var deals = +$("deals").value || 0;
+    var dealRate = +$("dealRate").value || 0;
+    var clicks = +$("clicks").value || 0;
+    var conv = (+$("conv").value || 0) / 100;
+    var aov = +$("aov").value || 0;
+    var comm = (+$("comm").value || 0) / 100;
+    var psales = +$("psales").value || 0;
+    var pprice = +$("pprice").value || 0;
+    var pfee = +$("pfee").value || 0;
+
+    var ad = views / 1000 * rpm;
+    var sponsor = deals * dealRate;
+    var aff = clicks * conv * aov * comm;
+    /* MoR-style fee = percentage on the tax-inclusive total + fixed per order */
+    var grossProduct = psales * pprice;
+    var product = pfee > 0 ? grossProduct * (1 - pfee) - psales * 0.50 : grossProduct;
+    if (product < 0) product = 0;
+
+    var rows = [
+      {name:"Platform ads", v: ad},
+      {name:"Sponsorships", v: sponsor},
+      {name:"Affiliate / links", v: aff},
+      {name:"Own product (net)", v: product}
+    ];
+    var total = rows.reduce(function(s,x){ return s + x.v; }, 0);
+    var max = Math.max.apply(null, rows.map(function(x){ return x.v; }).concat([1]));
+
+    $("iTotal").textContent = money(total);
+    $("iYear").textContent = money(total * 12);
+    $("iRpm").textContent = "$" + (views > 0 ? (total / views * 1000).toFixed(2) : "0.00");
+
+    var tbody = $("itbl");
+    tbody.innerHTML = "";
+    rows.sort(function(a,b){ return b.v - a.v; }).forEach(function(x){
+      var share = total > 0 ? x.v / total : 0;
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + x.name + "</td>" +
+        '<td class="num"><b>' + money(x.v) + "</b></td>" +
+        '<td class="num">' + (share*100).toFixed(0) + "%</td>" +
+        '<td><span class="bar"><i style="width:' + Math.max(3, Math.round(x.v/max*100)) + '%"></i></span></td>';
+      tbody.appendChild(tr);
+    });
+
+    var msg = [];
+    msg.push("Ads pay <b>" + money(ad) + "</b>, sponsorships <b>" + money(sponsor) + "</b>, affiliate <b>" + money(aff) + "</b>, product <b>" + money(product) + "</b>.");
+    if (views > 0) {
+      msg.push("Ad RPM $" + rpm.toFixed(2) + " → effective RPM <b>$" + (total/views*1000).toFixed(2) + "</b>. " +
+        (total/views*1000 > rpm * 2
+          ? "Diversification is working: sponsors and links carry most of the value."
+          : "Most of the value still comes from one stream — one algorithm change removes it."));
+    }
+    if (aff > 0) {
+      msg.push("Affiliate needs <b>" + num(Math.round(clicks * conv)) + " orders</b> a month to pay " + money(aff) + ". At " + (conv*100).toFixed(1) + "% conversion, every extra 1,000 clicks is worth about " + money(1000 * conv * aov * comm) + ".");
+    }
+    if (sponsor > 0 && ad > 0) {
+      var equiv = dealRate > 0 ? Math.round(sponsor / Math.max(dealRate,1)) : deals;
+      msg.push("One sponsorship at " + money(dealRate) + " is worth " + money(dealRate / Math.max((ad/Math.max(deals,1)), 0.01)) + "× an average month of ad income per deal — the fastest lever is rate, not reach.");
+    }
+    $("imsg").innerHTML = msg.join("<br><br>");
+  }
+
+  /* ---- wire up ---------------------------------------------------------- */
+  populatePlatforms();
+
+  ["plat","reachIn","eng","niche","geo","fmt","usage","excl"].forEach(function(id){
+    $(id).addEventListener("input", renderRate);
+    $(id).addEventListener("change", renderRate);
+  });
+  ["views","rpm","deals","dealRate","clicks","conv","aov","comm","psales","pprice","pfee"].forEach(function(id){
+    $(id).addEventListener("input", renderIncome);
+    $(id).addEventListener("change", renderIncome);
+  });
+
+  $("syncRate").addEventListener("click", function(){
+    var i = currentInputs();
+    var r = rateFor(i.plat, i.reachN, i.eng, i.niche, i.geo, i.fmt, i.usage, i.excl);
+    $("dealRate").value = r.mid;
+    renderIncome();
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(t){
+    t.addEventListener("click", function(){
+      Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(x){ x.classList.remove("on"); });
+      Array.prototype.forEach.call(document.querySelectorAll(".panel"), function(x){ x.classList.remove("on"); });
+      t.classList.add("on");
+      $(t.dataset.panel).classList.add("on");
+      if (t.dataset.panel === "p-income") renderIncome();
+      try { history.replaceState(null, "", "#" + t.dataset.panel.replace("p-","")); } catch(e){}
+    });
+  });
+
+  /* Early-bird list: static page, so the address is kept locally and the
+     launch mail is sent from the seller side. Swap ENDPOINT for a form URL. */
+  var ENDPOINT = ""; // e.g. "https://buttondown.email/api/emails/embed-subscribe/kairoflow"
+  $("cap").addEventListener("submit", function(e){
+    e.preventDefault();
+    var email = $("email").value.trim();
+    if (!email) return;
+    if (ENDPOINT) {
+      var f = document.createElement("form");
+      f.method = "post"; f.action = ENDPOINT; f.target = "_blank";
+      var inp = document.createElement("input");
+      inp.type = "hidden"; inp.name = "email"; inp.value = email;
+      f.appendChild(inp); document.body.appendChild(f); f.submit(); f.remove();
+      $("capmsg").textContent = "Check your inbox for the confirmation.";
+      return;
+    }
+    try { localStorage.setItem("kfl_creator_rate_email", email); } catch(err){}
+    $("capmsg").textContent = "Saved in this browser. The $19 link goes out to this list the day checkout opens.";
+  });
+
+  renderRate();
+  renderIncome();
+  if (location.hash === "#income") document.querySelector('.tab[data-panel="p-income"]').click();
+})();
+</script>
+</body>
+</html>
