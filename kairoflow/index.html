@@ -360,19 +360,20 @@ This calculator is a model, not tax or legal advice. No signup, no tracking, no 
 
     return PLATFORMS.map(function (p) {
       var f = p.calc(total, ctx);
-      var extra = (f.intl || 0) + (f.payout || 0);
+      var feesOnly = f.platform + (f.intl || 0) + (f.payout || 0);
 
       var netPer = p.mor
-        ? total - tax - f.platform - extra      // MoR keeps and remits the tax
-        : price - f.platform - extra;           // you file and remit the tax yourself
+        ? total - tax - feesOnly                 // MoR keeps and remits the tax
+        : price - feesOnly;                      // you file and remit the tax yourself
 
-      var feePer = (p.mor ? total - netPer : price - netPer);
-      var effectivePer = netPer - refunds * feePer;   // fees are not returned on a refund
+      // Fee shown to the reader = what the platform keeps, never the tax it remits.
+      var feePer = feesOnly;
+      var effectivePer = netPer - refunds * feesOnly;   // fees are not returned on a refund
       var monthly = effectivePer * units - (f.monthly || 0);
 
       return {
         id: p.id, name: p.name, mor: p.mor,
-        netPer: netPer, effectivePer: effectivePer, feePer: feePer,
+        netPer: netPer, effectivePer: effectivePer, feePer: feePer, taxPer: p.mor ? tax : 0,
         monthly: monthly, share: price > 0 ? effectivePer / price : 0,
         parts: f
       };
@@ -417,12 +418,13 @@ This calculator is a model, not tax or legal advice. No signup, no tracking, no 
     var tbody = document.querySelector("#tbl tbody");
     if (!tbody) return;
     var maxMonthly = Math.max.apply(null, res.map(function (r) { return Math.max(r.monthly, 1); }));
+    var hasFocus = !!global.KFL.focusId;
 
     tbody.innerHTML = res.map(function (r, i) {
-      return '<tr class="' + (i === 0 ? "best " : "") + (r.id === focus.id ? "focus" : "") + '" data-id="' + r.id + '">' +
+      return '<tr class="' + (i === 0 ? "best " : "") + (hasFocus && r.id === focus.id ? "focus" : "") + '" data-id="' + r.id + '">' +
         '<td><b>' + r.name + '</b> ' +
           '<span class="pill ' + (r.mor ? "mor\">MoR" : "own\">you file tax") + '</span>' +
-          (r.id === focus.id ? ' <span class="pill this">this page</span>' : '') + '</td>' +
+          (hasFocus && r.id === focus.id ? ' <span class="pill this">this page</span>' : '') + '</td>' +
         '<td class="num">' + money(r.feePer) + '</td>' +
         '<td class="num">' + money(r.effectivePer) + '</td>' +
         '<td class="num"><b>' + money(r.monthly) + '</b></td>' +
@@ -498,7 +500,8 @@ This calculator is a model, not tax or legal advice. No signup, no tracking, no 
     var set = function (id, val) { var el = document.getElementById(id); if (el !== null && val !== undefined) el.value = val; };
     set("price", cfg.price);
     set("units", cfg.units);
-    set("vat", cfg.vat);
+    // the VAT options carry two-decimal values, so a preset of 0.2 must match "0.20"
+    if (cfg.vat !== undefined) set("vat", Number(cfg.vat).toFixed(2));
     set("intl", cfg.intl === false ? "0" : (cfg.intl === undefined ? undefined : "1"));
     set("refund", cfg.refund);
     var sub = document.getElementById("sub");
