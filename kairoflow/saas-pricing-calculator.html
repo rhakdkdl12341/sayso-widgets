@@ -105,7 +105,7 @@
       <div class="card">
         <label for="monthlyChurn">Monthly churn (%)</label>
         <input id="monthlyChurn" type="number" value="5.5" min="0" max="60" step="0.1">
-        <div class="hint">5.5% a month is a healthy indie BRAND at 12-month+ retention of about 50%. Consumer apps run 8–15%.</div>
+        <div class="hint">5.5% a month keeps about half a cohort after a year. Consumer apps run 8–15%.</div>
 
         <label for="newCust">New paying customers per month</label>
         <input id="newCust" type="number" value="28" min="0" step="1">
@@ -227,7 +227,7 @@
         </div>
         <h3 style="font-size:15px;margin:18px 0 8px">What each price point asks of you</h3>
         <table>
-          <thead><tr><th>Price / mo</th><th class="num">Customers needed</th><th class="num">New / month</th><th>Churn pressure</th></tr></thead>
+          <thead><tr><th>Price / mo</th><th class="num">Customers needed</th><th class="num">New / month</th><th>vs your ARPU</th></tr></thead>
           <tbody id="gtbl"></tbody>
         </table>
         <div class="breakdown" id="g-msg"></div>
@@ -273,7 +273,7 @@
     var s = String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
     return (v < 0 ? "-$" : "$") + s;
   }
-  function c2(n){ return "$" + (Math.round(n*100)/100).toFixed(2); }
+  function c2(n){ return (n < 0 ? "−$" : "$") + (Math.round(Math.abs(n)*100)/100).toFixed(2); }
   function num(n){ return Number(n).toLocaleString("en-US", {maximumFractionDigits:0}); }
 
   function readInputs(){
@@ -418,10 +418,10 @@
     $("beMonth").textContent = beMonth ? "M" + beMonth : "—";
 
     var rows = [
-      ["ARPU (blended price)", a, a > 0 ? 100 : 0],
-      ["− payment fee", -fee, a > 0 ? fee/a*100 : 0],
-      ["− variable cost", -varcost, a > 0 ? varcost/a*100 : 0],
-      ["= contribution", contrib, a > 0 ? contrib/a*100 : 0]
+      ["ARPU (blended price)", a, a > 0 ? 100 : 0, false],
+      ["− payment fee", fee, a > 0 ? fee/a*100 : 0, true],
+      ["− variable cost", varcost, a > 0 ? varcost/a*100 : 0, true],
+      ["= contribution", contrib, a > 0 ? contrib/a*100 : 0, false]
     ];
     var betbl = "";
     rows.forEach(function(r, idx){
@@ -429,7 +429,7 @@
       betbl += "<tr><td>" + (strong ? "<b>" + r[0] + "</b>" : r[0]) + "</td>" +
         '<td class="num">' + (strong ? "<b>" : "") + c2(r[1]) + (strong ? "</b>" : "") + "</td>" +
         '<td class="num"><span class="bar"><i style="width:' + Math.min(100, Math.max(0, Math.round(Math.abs(r[2])))) +
-        '%;background:' + (r[1] < 0 ? "#dc2626" : "var(--accent)") + '"></i></span></td></tr>';
+        '%;background:' + (r[3] ? "#dc2626" : "var(--accent)") + '"></i></span></td></tr>';
     });
     $("betbl").innerHTML = betbl;
 
@@ -438,10 +438,15 @@
       (isFinite(beCust) ? num(Math.ceil(beCust)) + " customers" : "more than any number of customers") +
       "</b> at " + c2(contrib) + " contribution each.");
     if (beMonth) {
-      msg.push("With this growth you get there in <b>month " + beMonth + "</b> (" + num(sim[beMonth].total) + " customers, " + money(sim[beMonth].mrr) + " MRR). Cumulative loss before that point: <b>" + money(need) + "</b>.");
-      msg.push(cash >= need
-        ? "Your " + money(cash) + " covers it with " + money(cash - need) + " to spare."
-        : "Your " + money(cash) + " runs out about " + money(need - cash) + " short — raise the price, cut a fixed cost, or start with fewer months of runway and a bigger launch.");
+      msg.push("With this growth you get there in <b>month " + beMonth + "</b> (" + num(sim[beMonth].total) + " customers, " + money(sim[beMonth].mrr) + " MRR)." +
+        (need > 0 ? " Cumulative loss before that point: <b>" + money(need) + "</b>." : ""));
+      if (need <= 0) {
+        msg.push("It is cash-positive from month one at these numbers — the " + money(cash) + " you set aside is buffer, not fuel.");
+      } else if (cash >= need) {
+        msg.push("Your " + money(cash) + " covers it with " + money(cash - need) + " to spare.");
+      } else {
+        msg.push("Your " + money(cash) + " runs out about " + money(need - cash) + " short — raise the price, cut a fixed cost, or start with fewer months of runway and a bigger launch.");
+      }
     } else {
       msg.push("At this churn and signup rate the model never covers its fixed costs inside 24 months; it ends needing <b>" + money(need) + "</b> in total." +
         (isFinite(beCust) ? " Either get past " + num(Math.ceil(beCust)) + " customers or drop the fixed cost line." : " Contribution per customer is zero or negative — the price cannot carry the fee and the cost of serving it."));
@@ -479,9 +484,10 @@
     prices.forEach(function(p){
       var cust = p > 0 ? goal / p : Infinity;
       var newPer = cust * churn;
-      var pressure = churn > 0.06 ? '<span class="pill lo">high</span>'
-                   : churn > 0.03 ? '<span class="pill">medium</span>'
-                   : '<span class="pill hi">low</span>';
+      var rel = a > 0 ? p / a : 0;
+      var pressure = rel >= 1.5 ? '<span class="pill hi">' + rel.toFixed(1) + '× ARPU</span>'
+                   : rel >= 0.8 ? '<span class="pill">' + rel.toFixed(1) + '× ARPU</span>'
+                   : '<span class="pill lo">' + rel.toFixed(1) + '× ARPU</span>';
       var tr = document.createElement("tr");
       if (Math.abs(p - a) < Math.max(a*0.15, 1)) tr.className = "best";
       tr.innerHTML = "<td><b>$" + p + "</b></td>" +
@@ -498,6 +504,7 @@
     if (month) msg.push("From " + num(now) + " customers at " + perMonth + "/month, that is <b>month " + month + "</b>. Scarcity of traffic, not of price, is what usually decides this.");
     else msg.push("At " + perMonth + " new customers a month the ceiling is below the goal — the model never reaches it. Price is the faster lever than volume at this churn rate.");
     msg.push("Doubling the price halves the customers you need but usually loses more than half the signups — test it on the real page, not in this model.");
+    msg.push("The last column compares each price with the blended ARPU of <b>" + c2(a) + "</b> you are modelling in tab 1. The highlighted row is close to what you already charge.");
     $("g-msg").innerHTML = msg.join("<br><br>");
   }
 
