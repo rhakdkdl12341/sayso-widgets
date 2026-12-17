@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Stripe Managed Payments fees: 3.5% + processing, and what that really costs">
 <meta name="twitter:description" content="Stripe Managed Payments adds 3.5% per transaction, tax included, on top of standard 2.9% + $0.30 processing. Compare the real net payout against Gumroad, Polar and Lemon Squeezy with a free calculator.">
-<link rel="stylesheet" href="assets/style.css?v=20261218b">
+<link rel="stylesheet" href="assets/style.css?v=20261218c">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Stripe Managed Payments fees — KairoFlow Lab calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "url": "https://rhakdkdl12341.github.io/sayso-widgets/kairoflow/stripe-managed-payments-fees.html", "description": "Stripe Managed Payments adds 3.5% per transaction, tax included, on top of standard 2.9% + $0.30 processing. Compare the real net payout against Gumroad, Polar and Lemon Squeezy with a free calculator.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "KairoFlow Lab"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does Stripe Managed Payments cost?", "acceptedAnswer": {"@type": "Answer", "text": "3.5% per successful transaction, charged on the full amount including tax, on top of standard payment processing (2.9% + $0.30 on domestic cards in the US). There is no monthly or setup fee."}}, {"@type": "Question", "name": "Is the 3.5% charged on the price or on the price plus tax?", "acceptedAnswer": {"@type": "Answer", "text": "On the full amount including indirect tax. Stripe's own example charges 3.5% on a $110 total made of a $100 product and 10% tax."}}, {"@type": "Question", "name": "Does Managed Payments replace card processing fees?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is an add-on: processing is charged separately at your country's standard rate. Domestic US sales therefore cost about 6.4% + $0.30 in total."}}, {"@type": "Question", "name": "Who is Managed Payments for?", "acceptedAnswer": {"@type": "Answer", "text": "Businesses already selling through Stripe that want merchant-of-record tax handling, fraud and dispute management without giving up their own checkout and delivery. High-volume sellers can negotiate custom pricing."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "KairoFlow Lab calculators", "item": "https://rhakdkdl12341.github.io/sayso-widgets/kairoflow/index.html"}, {"@type": "ListItem", "position": 2, "name": "Stripe Managed Payments: 3.5% + processing, added up honestly", "item": "https://rhakdkdl12341.github.io/sayso-widgets/kairoflow/stripe-managed-payments-fees.html"}]}]}</script>
 </head>
 <body>
@@ -46,7 +46,7 @@
 
 <h2>Against the merchant-of-record competition</h2>
 <div class="table-scroll"><table id="ladder-stripe-mp" class="ladder"></table></div><p class="hint">Rendered by the same engine as the calculator on this page: left, a US card with no sales tax; right, a non-US card into 20% VAT, with the tax remitted by the platform.</p>
-<p>At 6.4% + 30¢ bundled, Managed Payments is cheaper than Gumroad's 10% + 50¢ and than Notion's 8% + 40¢ at every price — about $1.24 more net than Gumroad on a $29 sale. Against a 5% merchant of record it flips at about $14: below that the bigger fixed fee of the 5% platforms costs you more, above it the 1.4-point gap does. On a $29 sale with a non-US card it is roughly 20 cents behind Polar or Lemon Squeezy; on a $99 sale, about $1.20.</p>
+<p>At 6.4% + 30¢ bundled, Managed Payments is cheaper than Gumroad's 10% + 50¢ and than Notion's 8% + 40¢ at every price — about $1.24 more net than Gumroad on a $29 sale. Against a 5% merchant of record it flips at about $14: below that the bigger fixed fee of the 5% platforms costs you more, above it the 1.4-point gap does — about 21 cents on a $29 sale, 29 cents once a 20% VAT is in the fee base, and $1.19 at $99 (or $1.46 with that VAT).</p>
 
 <h2>Where the extra points buy something real</h2>
 <ul>
@@ -128,7 +128,7 @@ This calculator is a model, not tax or legal advice. No signup, no tracking, no 
     <p>© 2026 KairoFlow Lab · an independent studio · <a href="index.html">all calculators</a></p>
   </footer>
 </div>
-<script src="assets/core.js?v=20261218b"></script>
+<script src="assets/core.js?v=20261218c"></script>
 <script>
 (function(){
   KFL.mount({"price": 29, "units": 100, "vat": 0.2, "intl": true, "refund": 3, "sub": false, "nonUS": true, "focus": "stripe-mp"});
