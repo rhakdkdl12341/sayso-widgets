@@ -241,7 +241,7 @@
     <p>This calculator tells you the number. The hard part is the traffic that fills the tiers — that is what the OS is for: the 40-prompt content workflow, a launch checklist built for a one-person product, the affiliate program comparison sheet and the weekly tracker. $19 for the first 50 copies, $29 after. Buy once, keep the updates.</p>
     <form class="cap" id="cap">
       <input type="email" id="email" placeholder="you@example.com" required aria-label="Email">
-      <button class="btn" type="submit">Send me the $19 link</button>
+      <button class="btn" type="submit">Keep my email for the $19 link</button>
       <a class="btn ghost" href="./index.html">What the platform keeps →</a>
     </form>
     <div class="hint" id="capmsg"></div>
@@ -543,7 +543,7 @@
       return;
     }
     try { localStorage.setItem("kfl_saas_pricing_email", email); } catch(err){}
-    $("capmsg").textContent = "Saved in this browser. The $19 link goes out to this list the day checkout opens.";
+    $("capmsg").textContent = "Saved on this device. The $19 checkout is not live yet — when it opens, the link will be on this page.";
   });
 
   renderAll();
