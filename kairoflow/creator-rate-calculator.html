@@ -500,8 +500,10 @@
       msg.push("Affiliate needs <b>" + num(Math.round(clicks * conv)) + " orders</b> a month to pay " + money(aff) + ". At " + (conv*100).toFixed(1) + "% conversion, every extra 1,000 clicks is worth about " + money(1000 * conv * aov * comm) + ".");
     }
     if (sponsor > 0 && ad > 0) {
-      var equiv = dealRate > 0 ? Math.round(sponsor / Math.max(dealRate,1)) : deals;
-      msg.push("One sponsorship at " + money(dealRate) + " is worth " + money(dealRate / Math.max((ad/Math.max(deals,1)), 0.01)) + "× an average month of ad income per deal — the fastest lever is rate, not reach.");
+      var share = dealRate / ad;
+      msg.push("One sponsorship at " + money(dealRate) + " is worth " +
+        (share >= 1 ? share.toFixed(1) + " months" : Math.round(share*100) + "% of a month") +
+        " of ad income. Rate negotiation moves this line faster than reach does.");
     }
     $("imsg").innerHTML = msg.join("<br><br>");
   }
