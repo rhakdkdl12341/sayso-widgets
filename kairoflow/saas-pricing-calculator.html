@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Pricing Calculator 2026 — MRR, churn and break-even for a micro-SaaS</title>
+<meta name="description" content="Model three price tiers, churn and new signups into MRR, ARR and break-even for an indie or micro-SaaS. Fee-aware, browser-only, no signup.">
+<link rel="canonical" href="https://rhakdkdl12341.github.io/sayso-widgets/kairoflow/saas-pricing-calculator.html">
+<meta property="og:title" content="Micro-SaaS Pricing Calculator — MRR, churn, break-even">
+<meta property="og:description" content="Three tiers, real churn, payment fees: see MRR at 12 and 24 months, the customers you need to break even, and the cash it takes to get there.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --ink:#12141a; --muted:#6b7280; --line:#e6e8ee; --bg:#fbfbfd; --card:#fff;
+    --accent:#1f6feb; --accent-soft:#eef4ff; --good:#0f9d58; --warn:#b45309;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);padding-bottom:86px;
+    font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 60px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+  .brand{font-weight:700;letter-spacing:-.02em;font-size:18px}
+  .brand span{color:var(--accent)}
+  .brand a{color:inherit;text-decoration:none}
+  .badge{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:#fff}
+  h1{font-size:34px;line-height:1.2;letter-spacing:-.03em;margin:0 0 10px}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lede{color:var(--muted);max-width:740px;margin:0 0 24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .grid{display:grid;grid-template-columns:1fr;gap:22px}
+  @media(min-width:860px){.grid{grid-template-columns:340px 1fr}}
+  label{display:block;font-size:13px;font-weight:600;color:#374151;margin:14px 0 6px}
+  label:first-child{margin-top:0}
+  input[type=number],select,input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;color:var(--ink);font-family:inherit}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .hint{font-size:12px;color:var(--muted);margin-top:6px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  tr.best td{background:var(--accent-soft)}
+  .bar{height:7px;border-radius:99px;background:#eceef4;overflow:hidden;min-width:50px}
+  .bar i{display:block;height:100%;background:var(--accent)}
+  .pill{font-size:11px;padding:2px 7px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .pill.hi{background:#f0fdf4;color:#166534;border-color:#bbf7d0}
+  .pill.lo{background:#fff7ed;color:#9a3412;border-color:#fed7aa}
+  .breakdown{margin-top:16px;font-size:14px;color:var(--muted)}
+  .breakdown b{color:var(--ink)}
+  .tabs{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+  .tab{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600;color:#374151;cursor:pointer}
+  .tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .panel{display:none}.panel.on{display:block}
+  .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+  .kpi div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+  .kpi small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+  .kpi b{font-size:20px;letter-spacing:-.02em}
+  .kpi.three{grid-template-columns:repeat(3,1fr)}
+  .chart{display:flex;align-items:flex-end;gap:3px;height:120px;margin:8px 0 6px;
+    padding:8px 0 0;border-bottom:1px solid var(--line)}
+  .chart span{flex:1;background:var(--accent);opacity:.85;border-radius:3px 3px 0 0;min-height:2px;position:relative}
+  .chart span.m1{background:var(--ink)}
+  .chartx{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:14px}
+  footer{margin-top:34px;font-size:12px;color:var(--muted);line-height:1.7}
+  footer b{color:#374151}
+  .note{font-size:12px;color:var(--warn);margin-top:10px}
+  .cta{margin-top:26px;background:linear-gradient(180deg,#fff,#f7f9ff);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .cta h3{margin:0 0 7px;font-size:17px}
+  .cta h3 .price{background:var(--ink);color:#fff;border-radius:999px;font-size:12px;padding:3px 9px;margin-left:8px;vertical-align:2px}
+  .cta p{margin:0 0 14px;color:var(--muted);font-size:14px}
+  form.cap{display:flex;gap:8px;flex-wrap:wrap}
+  form.cap input[type=email]{flex:1 1 220px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:15px;font-family:inherit}
+  .btn{background:var(--ink);color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .bar-fix{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.96);
+    backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px;
+    display:flex;align-items:center;gap:12px;justify-content:center;font-size:13px;flex-wrap:wrap}
+  .bar-fix b{letter-spacing:-.01em}
+  .bar-fix .tag{font-size:11px;background:var(--accent-soft);color:#1e40af;border-radius:999px;padding:2px 8px;border:1px solid #dbe7ff}
+  .side{margin-top:14px;font-size:13px;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
+  .side b{color:var(--ink)}
+  .tierhead{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600;margin-top:14px}
+  @media(max-width:640px){h1{font-size:27px}.kpi,.kpi.three{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><a href="./">KairoFlow<span>Lab</span></a></div>
+    <div class="badge">Free tool · no signup · runs in your browser</div>
+  </header>
+
+  <h1>Will your <em>price</em> actually pay for itself?</h1>
+  <p class="lede">Three tiers, churn, new signups and payment fees — run forward 24 months and see the month you break even, the cash it takes to get there, and how much of the price the platform keeps. The tier that looks best on a pricing page is rarely the one that pays the bills.</p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-panel="p-mrr" role="tab">1 · MRR model</button>
+    <button class="tab" data-panel="p-be" role="tab">2 · Break-even &amp; cash</button>
+    <button class="tab" data-panel="p-target" role="tab">3 · Target planner</button>
+  </div>
+
+  <!-- ================= PANEL 1 ================= -->
+  <section class="panel on" id="p-mrr">
+    <div class="grid">
+      <div class="card">
+        <label for="monthlyChurn">Monthly churn (%)</label>
+        <input id="monthlyChurn" type="number" value="5.5" min="0" max="60" step="0.1">
+        <div class="hint">5.5% a month is a healthy indie BRAND at 12-month+ retention of about 50%. Consumer apps run 8–15%.</div>
+
+        <label for="newCust">New paying customers per month</label>
+        <input id="newCust" type="number" value="28" min="0" step="1">
+
+        <label for="startCust">Existing paying customers today</label>
+        <input id="startCust" type="number" value="35" min="0" step="1">
+
+        <label for="expansion">Net revenue expansion (%/month)</label>
+        <input id="expansion" type="number" value="0.8" min="0" max="10" step="0.1">
+        <div class="hint">Upgrades and add-ons on the customers who stay. 0 if you never upsell.</div>
+
+        <div class="tierhead"><span>Tier</span><span>Price / mo</span><span>Share of signups</span></div>
+        <div class="row3">
+          <input type="text" id="n1" value="Starter" aria-label="Tier 1 name">
+          <input type="number" id="p1" value="9" min="0" step="1" aria-label="Tier 1 price">
+          <input type="number" id="s1" value="60" min="0" step="1" aria-label="Tier 1 share">
+        </div>
+        <div class="row3" style="margin-top:6px">
+          <input type="text" id="n2" value="Pro" aria-label="Tier 2 name">
+          <input type="number" id="p2" value="29" min="0" step="1" aria-label="Tier 2 price">
+          <input type="number" id="s2" value="30" min="0" step="1" aria-label="Tier 2 share">
+        </div>
+        <div class="row3" style="margin-top:6px">
+          <input type="text" id="n3" value="Studio" aria-label="Tier 3 name">
+          <input type="number" id="p3" value="79" min="0" step="1" aria-label="Tier 3 price">
+          <input type="number" id="s3" value="10" min="0" step="1" aria-label="Tier 3 share">
+        </div>
+        <div class="side">Cheap tiers churn hardest. The model applies <b>1.35×</b> churn to the lowest tier and <b>0.65×</b> to the highest — the pattern that shows up in almost every subscription dataset. A $9 tier that churns at 7.4% is not “entry pricing”; it is a revolving door that costs you support.</div>
+      </div>
+
+      <div class="card">
+        <div class="kpi">
+          <div><small>MRR today</small><b id="m0">$0</b></div>
+          <div><small>MRR month 12</small><b id="m12">$0</b></div>
+          <div><small>MRR month 24</small><b id="m24">$0</b></div>
+          <div><small>ARR at 24</small><b id="arr">$0</b></div>
+        </div>
+
+        <div class="chart" id="chart" aria-hidden="true"></div>
+        <div class="chartx"><span>month 1</span><span>12</span><span>24</span></div>
+
+        <table id="tiers">
+          <thead><tr><th>Tier</th><th class="num">Customers @12</th><th class="num">MRR @12</th><th class="num">LTV</th><th>Churn</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="breakdown" id="mm-msg"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PANEL 2 ================= -->
+  <section class="panel" id="p-be">
+    <div class="grid">
+      <div class="card">
+        <label for="fixed">Fixed costs per month (USD)</label>
+        <input id="fixed" type="number" value="450" min="0" step="10">
+        <div class="hint">Hosting, domain, tools, your draw — everything you pay whether or not a customer shows up.</div>
+
+        <label for="varcost">Variable cost per customer / month (USD)</label>
+        <input id="varcost" type="number" value="0.85" min="0" step="0.05">
+        <div class="hint">API calls, storage, email. The line that decides whether $9 is a business.</div>
+
+        <label for="feepct">Payment fee (% of each charge)</label>
+        <select id="feepct">
+          <option value="0.05" selected>Merchant of record — 5% (Polar Starter, Lemon Squeezy)</option>
+          <option value="0.038">MoR at volume — 3.8%</option>
+          <option value="0.08">Marketplace — 8%</option>
+          <option value="0.029">Own Stripe — 2.9% (you file the tax)</option>
+          <option value="0">Ignore fees</option>
+        </select>
+        <label for="feefix">Fixed fee per charge ($)</label>
+        <input id="feefix" type="number" value="0.50" min="0" step="0.05">
+
+        <label for="cash">Cash you can put in while it builds (USD)</label>
+        <input id="cash" type="number" value="1500" min="0" step="100">
+        <div class="side">Fees are charged per customer per month, so a $9 sale loses <b>$0.95</b> to a 5% + $0.50 processor, not 5%. That is the difference between a 40% margin and a 30% one. <a href="./index.html" style="color:var(--accent)">Full fee comparison →</a></div>
+      </div>
+
+      <div class="card">
+        <div class="kpi three">
+          <div><small>Contribution / customer</small><b id="contrib">$0</b></div>
+          <div><small>Customers to break even</small><b id="beCust">0</b></div>
+          <div><small>Month you break even</small><b id="beMonth">—</b></div>
+        </div>
+        <table>
+          <thead><tr><th>Line</th><th class="num">Per customer / mo</th><th class="num">Share of ARPU</th></tr></thead>
+          <tbody id="betbl"></tbody>
+        </table>
+        <div class="breakdown" id="be-msg"></div>
+        <p class="note">Break-even counts <b>gross contribution</b>, before tax and before you pay yourself a market salary. If the month number is “—” the model never gets there in 24 months at this churn and this signup rate.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PANEL 3 ================= -->
+  <section class="panel" id="p-target">
+    <div class="grid">
+      <div class="card">
+        <label for="goal">Target MRR (USD)</label>
+        <input id="goal" type="number" value="5000" min="50" step="100">
+
+        <label for="goalChurn">Monthly churn you plan on (%)</label>
+        <input id="goalChurn" type="number" value="5.5" min="0.1" max="60" step="0.1">
+
+        <label for="goalCust">Customers you have now</label>
+        <input id="goalCust" type="number" value="35" min="0" step="1">
+
+        <label for="goalNew">New customers per month</label>
+        <input id="goalNew" type="number" value="28" min="1" step="1">
+
+        <div class="side">At steady state every month replaces exactly what churns: <b>new = customers × churn</b>. That is why cutting churn in half buys the same growth as doubling acquisition — and costs less.</div>
+      </div>
+
+      <div class="card">
+        <div class="kpi three">
+          <div><small>Customers needed</small><b id="gCust">0</b></div>
+          <div><small>New needed / month</small><b id="gNew">0</b></div>
+          <div><small>Months to get there</small><b id="gMon">—</b></div>
+        </div>
+        <h3 style="font-size:15px;margin:18px 0 8px">What each price point asks of you</h3>
+        <table>
+          <thead><tr><th>Price / mo</th><th class="num">Customers needed</th><th class="num">New / month</th><th>Churn pressure</th></tr></thead>
+          <tbody id="gtbl"></tbody>
+        </table>
+        <div class="breakdown" id="g-msg"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= OFFER ================= -->
+  <div class="cta" id="offer">
+    <h3>KairoFlow Lab — AI Content &amp; Affiliate Growth OS<span class="price">$19 early bird</span></h3>
+    <p>This calculator tells you the number. The hard part is the traffic that fills the tiers — that is what the OS is for: the 40-prompt content workflow, a launch checklist built for a one-person product, the affiliate program comparison sheet and the weekly tracker. \$19 for the first 50 copies, \$29 after. Buy once, keep the updates.</p>
+    <form class="cap" id="cap">
+      <input type="email" id="email" placeholder="you@example.com" required aria-label="Email">
+      <button class="btn" type="submit">Send me the \$19 link</button>
+      <a class="btn ghost" href="./index.html">What the platform keeps →</a>
+    </form>
+    <div class="hint" id="capmsg"></div>
+  </div>
+
+  <footer>
+    <p><b>What the model does:</b> each tier keeps its own customer count, loses customers at the base churn rate scaled by tier (lowest 1.35×, middle 1.0×, highest 0.65×), and gains new customers by signup share. Net revenue expansion compounds monthly on retained revenue. Break-even uses contribution per customer — price minus payment fee minus variable cost — against fixed monthly costs.</p>
+    <p><b>On the numbers:</b> this is arithmetic, not a forecast. Churn, signups and expansion are the three inputs nobody can predict for someone else's product, so they are yours to set; the defaults are ordinary early-stage indie values, not results. Payment fee defaults follow published 2026 merchant-of-record pricing and are compared in detail on the <a href="./index.html" style="color:var(--accent)">fee calculator</a>. No tax advice, no income guarantee. No signup, no tracking, no data leaves your browser. USD.</p>
+    <p>© 2026 KairoFlow Lab · an independent studio</p>
+  </footer>
+</div>
+
+<div class="bar-fix">
+  <b>KairoFlow Lab — AI Content &amp; Affiliate Growth OS</b>
+  <span class="tag">$19 early bird · 50 copies</span>
+  <a class="btn" href="#offer" style="padding:7px 13px;font-size:13px">See what’s inside</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var $ = function(id){ return document.getElementById(id); };
+  var MONTHS = 24;
+  var TIER_CHURN = [1.35, 1.00, 0.65];
+
+  function money(n){
+    var v = Math.round(n);
+    var s = String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (v < 0 ? "-$" : "$") + s;
+  }
+  function c2(n){ return "$" + (Math.round(n*100)/100).toFixed(2); }
+  function num(n){ return Number(n).toLocaleString("en-US", {maximumFractionDigits:0}); }
+
+  function readInputs(){
+    var prices = [ +$("p1").value || 0, +$("p2").value || 0, +$("p3").value || 0 ];
+    var raw = [ +$("s1").value || 0, +$("s2").value || 0, +$("s3").value || 0 ];
+    var sum = raw[0] + raw[1] + raw[2];
+    var shares = sum > 0 ? raw.map(function(x){ return x/sum; }) : [1/3,1/3,1/3];
+    return {
+      names: [ $("n1").value || "Tier 1", $("n2").value || "Tier 2", $("n3").value || "Tier 3" ],
+      prices: prices,
+      shares: shares,
+      churn: (+$("monthlyChurn").value || 0)/100,
+      newCust: +$("newCust").value || 0,
+      start: +$("startCust").value || 0,
+      expansion: (+$("expansion").value || 0)/100
+    };
+  }
+
+  /* Simulate the book of business month by month */
+  function simulate(inp){
+    var cust = [inp.start*inp.shares[0], inp.start*inp.shares[1], inp.start*inp.shares[2]];
+    var months = [];
+    var mrr = cust[0]*inp.prices[0] + cust[1]*inp.prices[1] + cust[2]*inp.prices[2];
+    months.push({ cust: cust.slice(), mrr: mrr, total: inp.start });
+
+    for (var m = 1; m <= MONTHS; m++){
+      var next = [], total = 0, rev = 0;
+      for (var t = 0; t < 3; t++){
+        var ch = Math.min(0.9, inp.churn * TIER_CHURN[t]);
+        var c = cust[t] * (1 - ch) + inp.newCust * inp.shares[t];
+        next.push(c);
+        total += c;
+        rev += c * inp.prices[t];
+      }
+      /* net revenue expansion on retained revenue */
+      rev = rev * Math.pow(1 + inp.expansion, m > 0 ? 1 : 0);
+      cust = next;
+      months.push({ cust: next.slice(), mrr: rev, total: total });
+    }
+    return months;
+  }
+
+  function arpu(inp){ return inp.prices[0]*inp.shares[0] + inp.prices[1]*inp.shares[1] + inp.prices[2]*inp.shares[2]; }
+
+  function renderMRR(){
+    var inp = readInputs();
+    var sim = simulate(inp);
+    var a = arpu(inp);
+
+    $("m0").textContent = money(sim[0].mrr);
+    $("m12").textContent = money(sim[12].mrr);
+    $("m24").textContent = money(sim[24].mrr);
+    $("arr").textContent = money(sim[24].mrr * 12);
+
+    var max = Math.max.apply(null, sim.map(function(s){ return s.mrr; }).concat([1]));
+    var chart = $("chart");
+    chart.innerHTML = "";
+    for (var i = 1; i <= MONTHS; i++){
+      var el = document.createElement("span");
+      el.style.height = Math.max(1, Math.round(sim[i].mrr / max * 100)) + "%";
+      if (i === 12 || i === 24) el.className = "m1";
+      el.title = "Month " + i + ": " + money(sim[i].mrr);
+      chart.appendChild(el);
+    }
+
+    var tbody = $("tiers").querySelector("tbody");
+    tbody.innerHTML = "";
+    var total12 = sim[12].mrr;
+    var tier12 = [];
+    for (var t = 0; t < 3; t++){
+      var c12 = sim[12].cust[t];
+      var rev = c12 * inp.prices[t];
+      var ch = Math.min(0.9, inp.churn * TIER_CHURN[t]);
+      tier12.push({ i: t, c: c12, rev: rev, churn: ch * 100, ltv: ch > 0 ? inp.prices[t]/ch : Infinity });
+    }
+    tier12.sort(function(x,y){ return y.rev - x.rev; });
+    tier12.forEach(function(r, idx){
+      var name = inp.names[r.i];
+      var ltvTxt = isFinite(r.ltv) ? money(r.ltv) : "—";
+      var tr = document.createElement("tr");
+      if (idx === 0) tr.className = "best";
+      tr.innerHTML = "<td><b>" + name + "</b><br><span class='hint'>$" + inp.prices[r.i] + "/mo</span></td>" +
+        '<td class="num">' + num(r.c) + "</td>" +
+        '<td class="num"><b>' + money(r.rev) + "</b><br><span class='hint'>" +
+        (total12 > 0 ? Math.round(r.rev/total12*100) : 0) + "% of MRR</span></td>" +
+        '<td class="num">' + ltvTxt + "</td>" +
+        "<td><span class='pill " + (r.churn > 6 ? "lo" : "hi") + "'>" + r.churn.toFixed(1) + "%</span></td>";
+      tbody.appendChild(tr);
+    });
+
+    var steady = inp.churn > 0 ? inp.newCust / inp.churn : Infinity;
+    var msg = [];
+    msg.push("ARPU <b>" + c2(a) + "</b> · " + num(sim[12].total) + " customers at month 12, " + num(sim[24].total) + " at month 24.");
+    if (isFinite(steady)) {
+      msg.push("At " + (inp.churn*100).toFixed(1) + "% churn and " + inp.newCust + " new customers a month, the ceiling is about <b>" +
+        num(steady) + " customers</b> — roughly <b>" + money(steady * a) + " MRR</b> before expansion. Add customers faster than that, or lose fewer of them.");
+    }
+    msg.push("Highest-MRR tier: <b>" + inp.names[tier12[0].i] + "</b> at " + money(tier12[0].rev) + "/month. If your signup share for it is under 15%, the page is pushing people down, not up.");
+    if (inp.prices[0] < 12) msg.push("A " + money(inp.prices[0]) + " entry tier pays roughly " + money(inp.prices[0]*0.05+0.5) + " straight to the processor per month — a fifth of the price before you serve anyone.");
+    $("mm-msg").innerHTML = msg.join("<br><br>");
+  }
+
+  /* ---- Break-even ------------------------------------------------------- */
+  function beModel(){
+    var inp = readInputs();
+    var sim = simulate(inp);
+    var a = arpu(inp);
+    var fixed = +$("fixed").value || 0;
+    var varcost = +$("varcost").value || 0;
+    var feepct = +$("feepct").value || 0;
+    var feefix = +$("feefix").value || 0;
+    var cash = +$("cash").value || 0;
+
+    var fee = a * feepct + feefix;
+    var contrib = a - fee - varcost;
+    var beCust = contrib > 0 ? fixed / contrib : Infinity;
+
+    /* find first month where total contribution covers fixed costs */
+    var beMonth = null;
+    for (var m = 1; m <= MONTHS; m++){
+      var revenue = sim[m].mrr;
+      /* fees scale with customers, not revenue, because the fixed fee is per charge */
+      var fees = sim[m].total * feefix + revenue * feepct;
+      var variable = sim[m].total * varcost;
+      var net = revenue - fees - variable - fixed;
+      if (net >= 0){ beMonth = m; break; }
+    }
+
+    /* cash needed until break-even */
+    var need = 0;
+    for (var k = 1; k <= MONTHS; k++){
+      var rv = sim[k].mrr;
+      var fs = sim[k].total * feefix + rv * feepct;
+      var vc = sim[k].total * varcost;
+      var netK = rv - fs - vc - fixed;
+      if (beMonth && k > beMonth) break;
+      if (netK < 0) need += -netK;
+    }
+
+    $("contrib").textContent = c2(contrib);
+    $("beCust").textContent = isFinite(beCust) ? num(Math.ceil(beCust)) : "never";
+    $("beMonth").textContent = beMonth ? "M" + beMonth : "—";
+
+    var rows = [
+      ["ARPU (blended price)", a, a > 0 ? 100 : 0],
+      ["− payment fee", -fee, a > 0 ? fee/a*100 : 0],
+      ["− variable cost", -varcost, a > 0 ? varcost/a*100 : 0],
+      ["= contribution", contrib, a > 0 ? contrib/a*100 : 0]
+    ];
+    var betbl = "";
+    rows.forEach(function(r, idx){
+      var strong = idx === 0 || idx === 3;
+      betbl += "<tr><td>" + (strong ? "<b>" + r[0] + "</b>" : r[0]) + "</td>" +
+        '<td class="num">' + (strong ? "<b>" : "") + c2(r[1]) + (strong ? "</b>" : "") + "</td>" +
+        '<td class="num"><span class="bar"><i style="width:' + Math.min(100, Math.max(0, Math.round(Math.abs(r[2])))) +
+        '%;background:' + (r[1] < 0 ? "#dc2626" : "var(--accent)") + '"></i></span></td></tr>';
+    });
+    $("betbl").innerHTML = betbl;
+
+    var msg = [];
+    msg.push("Fixed costs of " + money(fixed) + " a month need <b>" +
+      (isFinite(beCust) ? num(Math.ceil(beCust)) + " customers" : "more than any number of customers") +
+      "</b> at " + c2(contrib) + " contribution each.");
+    if (beMonth) {
+      msg.push("With this growth you get there in <b>month " + beMonth + "</b> (" + num(sim[beMonth].total) + " customers, " + money(sim[beMonth].mrr) + " MRR). Cumulative loss before that point: <b>" + money(need) + "</b>.");
+      msg.push(cash >= need
+        ? "Your " + money(cash) + " covers it with " + money(cash - need) + " to spare."
+        : "Your " + money(cash) + " runs out about " + money(need - cash) + " short — raise the price, cut a fixed cost, or start with fewer months of runway and a bigger launch.");
+    } else {
+      msg.push("At this churn and signup rate the model never covers its fixed costs inside 24 months; it ends needing <b>" + money(need) + "</b> in total." +
+        (isFinite(beCust) ? " Either get past " + num(Math.ceil(beCust)) + " customers or drop the fixed cost line." : " Contribution per customer is zero or negative — the price cannot carry the fee and the cost of serving it."));
+    }
+    var marginPct = a > 0 ? contrib/a*100 : 0;
+    msg.push("Gross margin per customer after fees and serving cost: <b>" + marginPct.toFixed(0) + "%</b>" +
+      (marginPct < 60 ? " — SaaS at this level struggles to fund acquisition; raise price or cut the fixed fee per charge." : "."));
+    $("be-msg").innerHTML = msg.join("<br><br>");
+  }
+
+  /* ---- Target planner --------------------------------------------------- */
+  function renderTarget(){
+    var goal = +$("goal").value || 0;
+    var churn = (+$("goalChurn").value || 0)/100;
+    var now = +$("goalCust").value || 0;
+    var perMonth = +$("goalNew").value || 0;
+    var inp = readInputs();
+    var a = arpu(inp);
+
+    var need = a > 0 ? goal / a : Infinity;
+    $("gCust").textContent = isFinite(need) ? num(Math.ceil(need)) : "—";
+    $("gNew").textContent = isFinite(need) ? num(Math.ceil(need * churn)) : "—";
+
+    /* months to reach, simple compounding model: c += new - c*churn */
+    var c = now, month = null;
+    for (var m = 1; m <= 240; m++){
+      c = c * (1 - churn) + perMonth;
+      if (c >= need){ month = m; break; }
+    }
+    $("gMon").textContent = month ? "M" + month : (isFinite(need) ? "200+" : "—");
+
+    var prices = [9, 19, 29, 49, 79, 149];
+    var tbody = $("gtbl");
+    tbody.innerHTML = "";
+    prices.forEach(function(p){
+      var cust = p > 0 ? goal / p : Infinity;
+      var newPer = cust * churn;
+      var pressure = churn > 0.06 ? '<span class="pill lo">high</span>'
+                   : churn > 0.03 ? '<span class="pill">medium</span>'
+                   : '<span class="pill hi">low</span>';
+      var tr = document.createElement("tr");
+      if (Math.abs(p - a) < Math.max(a*0.15, 1)) tr.className = "best";
+      tr.innerHTML = "<td><b>$" + p + "</b></td>" +
+        '<td class="num">' + num(Math.ceil(cust)) + "</td>" +
+        '<td class="num">' + num(Math.ceil(newPer)) + "</td>" +
+        "<td>" + pressure + "</td>";
+      tbody.appendChild(tr);
+    });
+
+    var msg = [];
+    msg.push("To hold " + money(goal) + " MRR at " + (churn*100).toFixed(1) + "% churn you need <b>" +
+      (isFinite(need) ? num(Math.ceil(need)) + " customers" : "—") + "</b> and <b>" +
+      (isFinite(need) ? num(Math.ceil(need*churn)) + " new customers every month</b> just to stand still" : "—") + ".");
+    if (month) msg.push("From " + num(now) + " customers at " + perMonth + "/month, that is <b>month " + month + "</b>. Scarcity of traffic, not of price, is what usually decides this.");
+    else msg.push("At " + perMonth + " new customers a month the ceiling is below the goal — the model never reaches it. Price is the faster lever than volume at this churn rate.");
+    msg.push("Doubling the price halves the customers you need but usually loses more than half the signups — test it on the real page, not in this model.");
+    $("g-msg").innerHTML = msg.join("<br><br>");
+  }
+
+  function renderAll(){ renderMRR(); beModel(); renderTarget(); }
+
+  ["monthlyChurn","newCust","startCust","expansion","p1","p2","p3","s1","s2","s3","n1","n2","n3",
+   "fixed","varcost","feepct","feefix","cash","goal","goalChurn","goalCust","goalNew"].forEach(function(id){
+    var el = $(id); if (!el) return;
+    el.addEventListener("input", renderAll);
+    el.addEventListener("change", renderAll);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(t){
+    t.addEventListener("click", function(){
+      Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(x){ x.classList.remove("on"); });
+      Array.prototype.forEach.call(document.querySelectorAll(".panel"), function(x){ x.classList.remove("on"); });
+      t.classList.add("on");
+      $(t.dataset.panel).classList.add("on");
+      renderAll();
+      try { history.replaceState(null, "", "#" + t.dataset.panel.replace("p-","")); } catch(e){}
+    });
+  });
+
+  var ENDPOINT = ""; // e.g. "https://buttondown.email/api/emails/embed-subscribe/kairoflow"
+  $("cap").addEventListener("submit", function(e){
+    e.preventDefault();
+    var email = $("email").value.trim();
+    if (!email) return;
+    if (ENDPOINT){
+      var f = document.createElement("form");
+      f.method = "post"; f.action = ENDPOINT; f.target = "_blank";
+      var inp = document.createElement("input");
+      inp.type = "hidden"; inp.name = "email"; inp.value = email;
+      f.appendChild(inp); document.body.appendChild(f); f.submit(); f.remove();
+      $("capmsg").textContent = "Check your inbox for the confirmation.";
+      return;
+    }
+    try { localStorage.setItem("kfl_saas_pricing_email", email); } catch(err){}
+    $("capmsg").textContent = "Saved in this browser. The $19 link goes out to this list the day checkout opens.";
+  });
+
+  renderAll();
+  if (location.hash === "#be") document.querySelector('.tab[data-panel="p-be"]').click();
+  if (location.hash === "#target") document.querySelector('.tab[data-panel="p-target"]').click();
+})();
+</script>
+</body>
+</html>
