@@ -44,9 +44,11 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 tr.best td{background:var(--accent-soft)}
 tr.focus td{background:#f6f9ff}
+#tbl small{white-space:nowrap;display:block;text-align:right;font-size:11px;line-height:1.4}
+#tbl td:last-child,#tbl th:last-child{width:88px}
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .table-scroll table{min-width:520px}
-.bar{height:7px;border-radius:99px;background:#eceef4;overflow:hidden;min-width:60px}
+.bar{height:7px;border-radius:99px;background:#eceef4;overflow:hidden;min-width:44px}
 .bar i{display:block;height:100%;background:var(--accent)}
 .pill{font-size:11px;padding:2px 7px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .pill.mor{background:#f0fdf4;color:#166534;border-color:#bbf7d0}
