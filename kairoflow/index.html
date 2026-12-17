@@ -4,83 +4,132 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MoR Fee Calculator — What you actually keep selling digital products in 2026</title>
-<meta name="description" content="Compare net payouts across Gumroad, Lemon Squeezy, Polar, Notion Marketplace and plain Stripe. Accounts for tax-inclusive fee bases, international card surcharges, subscription surcharges, payout fees and refunds.">
-<style>
-  :root{
-    --ink:#12141a; --muted:#6b7280; --line:#e6e8ee; --bg:#fbfbfd; --card:#fff;
-    --accent:#1f6feb; --accent-soft:#eef4ff; --good:#0f9d58; --warn:#b45309;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;}
-  .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 80px}
-  header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}
-  .brand{font-weight:700;letter-spacing:-.02em;font-size:18px}
-  .brand span{color:var(--accent)}
-  .badge{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:#fff}
-  h1{font-size:34px;line-height:1.2;letter-spacing:-.03em;margin:0 0 10px}
-  h1 em{font-style:normal;color:var(--accent)}
-  .lede{color:var(--muted);max-width:720px;margin:0 0 24px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-  .grid{display:grid;grid-template-columns:1fr;gap:22px}
-  @media(min-width:860px){.grid{grid-template-columns:340px 1fr}}
-  label{display:block;font-size:13px;font-weight:600;color:#374151;margin:14px 0 6px}
-  label:first-child{margin-top:0}
-  input[type=number],select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;color:var(--ink)}
-  input[type=range]{width:100%}
-  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .hint{font-size:12px;color:var(--muted);margin-top:6px}
-  .val{float:right;font-weight:600;color:var(--accent)}
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
-  th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
-  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-  tr.best td{background:var(--accent-soft)}
-  .bar{height:7px;border-radius:99px;background:#eceef4;overflow:hidden;min-width:60px}
-  .bar i{display:block;height:100%;background:var(--accent)}
-  .pill{font-size:11px;padding:2px 7px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
-  .pill.mor{background:#f0fdf4;color:#166534;border-color:#bbf7d0}
-  .pill.own{background:#fff7ed;color:#9a3412;border-color:#fed7aa}
-  .breakdown{margin-top:16px;font-size:14px;color:var(--muted)}
-  .breakdown b{color:var(--ink)}
+<meta name="description" content="Compare net payouts across Gumroad, Lemon Squeezy, Polar, Notion Marketplace, Stripe Managed Payments and plain Stripe. Accounts for tax-inclusive fee bases, international card surcharges, subscription fees, payout fees and refunds.">
+<link rel="canonical" href="https://rhakdkdl12341.github.io/sayso-widgets/kairoflow/index.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f6feb'/><text x='16' y='23' font-size='19' font-family='Arial,Helvetica,sans-serif' font-weight='bold' fill='white' text-anchor='middle'>K</text></svg>">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KairoFlow Lab">
+<meta property="og:title" content="MoR Fee Calculator — What you actually keep selling digital products in 2026">
+<meta property="og:description" content="Compare net payouts across Gumroad, Lemon Squeezy, Polar, Notion Marketplace, Stripe Managed Payments and plain Stripe. Accounts for tax-inclusive fee bases, international card surcharges, subscription fees, payout fees and refunds.">
+<meta property="og:url" content="https://rhakdkdl12341.github.io/sayso-widgets/kairoflow/index.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "MoR Fee Calculator — KairoFlow Lab", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "url": "https://rhakdkdl12341.github.io/sayso-widgets/kairoflow/index.html", "description": "Compare net payouts across Gumroad, Lemon Squeezy, Polar, Notion Marketplace, Stripe Managed Payments and plain Stripe. Accounts for tax-inclusive fee bases, international card surcharges, subscription fees, payout fees and refunds.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "KairoFlow Lab"}}</script>
+<style>:root{
+  --ink:#12141a; --muted:#6b7280; --line:#e6e8ee; --bg:#fbfbfd; --card:#fff;
+  --accent:#1f6feb; --accent-soft:#eef4ff; --good:#0f9d58; --warn:#b45309;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 80px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:-.02em;font-size:18px}
+.brand span{color:var(--accent)}
+.badge{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:#fff}
+
+nav.pagenav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 26px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+nav.pagenav a{font-size:13px;font-weight:600;color:#374151;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;white-space:nowrap}
+nav.pagenav a:hover{border-color:#c9d4e8;text-decoration:none;color:var(--accent)}
+nav.pagenav a.here{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+h1{font-size:34px;line-height:1.2;letter-spacing:-.03em;margin:0 0 10px}
+h1 em{font-style:normal;color:var(--accent)}
+h2{font-size:22px;line-height:1.3;letter-spacing:-.02em;margin:38px 0 10px}
+h3{font-size:16px;margin:26px 0 6px}
+.lede{color:var(--muted);max-width:760px;margin:0 0 14px;font-size:17px}
+.stamp{font-size:12px;color:var(--muted);margin:0 0 24px}
+.stamp b{color:#374151}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:860px){.grid{grid-template-columns:320px 1fr}}
+
+label{display:block;font-size:13px;font-weight:600;color:#374151;margin:14px 0 6px}
+label:first-child{margin-top:0}
+input[type=number],select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;color:var(--ink)}
+input[type=range]{width:100%}
+.hint{font-size:12px;color:var(--muted);margin-top:6px}
+.val{float:right;font-weight:600;color:var(--accent)}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.best td{background:var(--accent-soft)}
+tr.focus td{background:#f6f9ff}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.table-scroll table{min-width:520px}
+.bar{height:7px;border-radius:99px;background:#eceef4;overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.pill{font-size:11px;padding:2px 7px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.mor{background:#f0fdf4;color:#166534;border-color:#bbf7d0}
+.pill.own{background:#fff7ed;color:#9a3412;border-color:#fed7aa}
+.pill.this{background:var(--ink);color:#fff;border-color:var(--ink)}
+.breakdown{margin-top:16px;font-size:14px;color:var(--muted);line-height:1.75}
+.breakdown b{color:var(--ink)}
+
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.kpi div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.kpi b{font-size:19px;letter-spacing:-.02em}
+@media(max-width:620px){.kpi{grid-template-columns:1fr 1fr}.kpi div:last-child{grid-column:1/-1}}
+
+.switch{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:14px}
+.switch input{width:auto}
+.switch label{margin:0;font-weight:500}
+
+.warn{border:1px solid #fed7aa;background:#fff7ed;border-radius:14px;padding:16px 18px;margin:22px 0}
+.warn b{color:#9a3412}
+.note{font-size:12px;color:var(--warn);margin-top:10px}
+.callout{background:var(--accent-soft);border:1px solid #d6e3ff;border-radius:14px;padding:16px 18px;margin:20px 0;font-size:15px}
+.callout b{color:#1348a8}
+
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:6px 0}
+.shape{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:20px 0}
+.shape p:first-child{margin-top:0}
+.shape p:last-child{margin-bottom:0}
+
+.faq{border-top:1px solid var(--line);margin-top:14px}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0}
+.faq summary{font-weight:600;cursor:pointer;font-size:15px}
+.faq p{color:var(--muted);margin:8px 0 0;font-size:14px}
+
+.next{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+@media(min-width:700px){.next{grid-template-columns:1fr 1fr}}
+.next a{display:block;border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px 15px;color:var(--ink);font-size:14px}
+.next a:hover{border-color:#c9d4e8;text-decoration:none}
+.next a small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+
+footer{margin-top:40px;font-size:12px;color:var(--muted);line-height:1.75;border-top:1px solid var(--line);padding-top:20px}
+footer b{color:#374151}
+footer a{color:var(--muted);text-decoration:underline}
+
   .tabs{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
   .tab{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600;color:#374151;cursor:pointer}
   .tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
   .panel{display:none}.panel.on{display:block}
-  .cta{margin-top:26px;background:linear-gradient(180deg,#fff,#f7f9ff);border:1px solid var(--line);border-radius:14px;padding:20px}
-  .cta h3{margin:0 0 7px;font-size:17px}
-  .cta p{margin:0 0 14px;color:var(--muted);font-size:14px}
-  form.cap{display:flex;gap:8px;flex-wrap:wrap}
-  form.cap input[type=email]{flex:1 1 220px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:15px}
-  .btn{background:var(--ink);color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer}
-  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
-  footer{margin-top:34px;font-size:12px;color:var(--muted);line-height:1.7}
-  footer b{color:#374151}
-  .note{font-size:12px;color:var(--warn);margin-top:10px}
-  .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
-  .kpi div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
-  .kpi small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
-  .kpi b{font-size:20px;letter-spacing:-.02em}
-  .switch{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:14px}
-  .switch input{width:auto}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <div class="brand">KairoFlow<span>Lab</span></div>
-    <div class="badge">Free tool · no signup</div>
+    <div class="badge">Free tool · no signup · checked 18 Dec 2026</div>
   </header>
+  <nav class="pagenav"><a href="index.html" class="here">Calculator</a><a href="gumroad-fees.html">Gumroad</a><a href="lemon-squeezy-fees.html">Lemon Squeezy</a><a href="polar-fees.html">Polar</a><a href="notion-marketplace-fees.html">Notion</a><a href="gumroad-vs-lemon-squeezy.html">Gumroad vs Lemon Squeezy</a><a href="stripe-managed-payments-fees.html">Stripe Managed Payments</a></nav>
 
   <h1>What do you actually <em>keep</em> when you sell a digital product?</h1>
-  <p class="lede">Every platform advertises a percentage. Almost none of them calculate it the way the platform actually charges you — on the <b>tax-inclusive total</b>, with international card surcharges, subscription surcharges and payout fees on top. This calculator does it that way, for six selling options, using published 2026 rates.</p>
+  <p class="lede">Every platform advertises a percentage. Almost none of them calculate it the way the platform actually charges you — on the <b>tax-inclusive total</b>, with international card surcharges, subscription fees and payout fees on top. This calculator does it that way, for ten selling options, using published 2026 rates.</p>
 
   <div class="tabs" role="tablist">
     <button class="tab on" data-panel="p-fees" role="tab">1 · Net payout comparison</button>
     <button class="tab" data-panel="p-goal" role="tab">2 · Sales goal planner</button>
   </div>
 
-  <!-- ============ PANEL 1 ============ -->
   <section class="panel on" id="p-fees">
     <div class="grid">
       <div class="card">
@@ -101,46 +150,41 @@
           <option value="0.25">25% — Sweden, Denmark</option>
           <option value="0.27">27% — Hungary</option>
         </select>
-        <div class="hint">Merchant-of-record platforms charge their fee on the tax-inclusive total.</div>
+        <div class="hint">Merchant-of-record platforms charge their percentage on the tax-inclusive total.</div>
 
-        <label for="intl">Buyer region</label>
+        <label for="intl">Buyer's card</label>
         <select id="intl">
-          <option value="1">International card (outside US)</option>
-          <option value="0">US-issued card</option>
+          <option value="1">Issued outside the US</option>
+          <option value="0">US-issued</option>
         </select>
 
         <label for="refund">Refund / chargeback rate</label>
         <input id="refund" type="range" min="0" max="10" value="3" step="0.5">
-        <div class="hint"><span id="refundv">3.0</span>% of sales refunded — platforms keep the processing fee.</div>
+        <div class="hint"><span id="refundv">3.0</span>% of sales refunded — platforms keep the fee.</div>
 
-        <div class="switch">
-          <input type="checkbox" id="sub">
-          <label for="sub" style="margin:0;font-weight:500">Subscription product (recurring)</label>
-        </div>
+        <div class="switch"><input type="checkbox" id="sub"><label for="sub">Subscription product (recurring)</label></div>
+        <div class="switch"><input type="checkbox" id="nonUS" checked><label for="nonUS">I'm based outside the US (1% Notion FX)</label></div>
       </div>
 
       <div class="card">
         <div class="kpi">
-          <div><small>Gross collected</small><b id="k-gross">$0</b></div>
-          <div><small>Best net / month</small><b id="k-best">$0</b></div>
-          <div><small>Difference vs worst</small><b id="k-gap">$0</b></div>
+          <div><small>Buyers pay / month</small><b id="k-gross">$0</b></div>
+          <div><small>Best net / month</small><b id="k-net">$0</b></div>
+          <div><small>Share of price kept</small><b id="k-keep">0%</b></div>
         </div>
-        <table id="tbl">
-          <thead>
-            <tr>
-              <th>Platform</th><th class="num">Fee / sale</th><th class="num">You keep</th>
-              <th class="num">Monthly net</th><th>Share kept</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
+        <div class="table-scroll">
+          <table id="tbl">
+            <thead><tr><th>Platform</th><th class="num">Fee / sale</th><th class="num">You keep</th><th class="num">Monthly net</th><th>Share kept</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
         <div class="breakdown" id="bd">Select a platform row to see the full breakdown.</div>
-        <p class="note" id="notePolar"></p>
+        <p class="note" id="noteBest"></p>
       </div>
     </div>
+    <p class="hint">The table is sorted by monthly net. Green = merchant of record (handles your tax); orange = you are the seller and file the tax yourself.</p>
   </section>
 
-  <!-- ============ PANEL 2 ============ -->
   <section class="panel" id="p-goal">
     <div class="grid">
       <div class="card">
@@ -168,308 +212,396 @@
           <div><small>Visitors needed</small><b id="g-visits">0</b></div>
           <div><small>Visitors / day</small><b id="g-day">0</b></div>
         </div>
-        <table>
-          <thead><tr><th>Price point</th><th class="num">Net / sale</th><th class="num">Sales needed</th><th class="num">Visitors / day</th></tr></thead>
-          <tbody id="gtbl"></tbody>
-        </table>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Price point</th><th class="num">Net / sale</th><th class="num">Sales needed</th><th class="num">Visitors / day</th></tr></thead>
+            <tbody id="gtbl"></tbody>
+          </table>
+        </div>
         <div class="breakdown" id="gmsg"></div>
       </div>
     </div>
   </section>
 
-  <div class="cta">
-    <h3>Get the calculator's source data + the workflow that uses it</h3>
-    <p>The <b>Pricing &amp; Payout Sheet</b> (CSV) contains every fee rule used here, dated, with the arithmetic — plus the 40-prompt content workflow I use to turn this tool into traffic. Free, one email, no drip sequence.</p>
-    <form class="cap" id="cap">
-      <input type="email" id="email" placeholder="you@example.com" required>
-      <button class="btn" type="submit">Send the sheet</button>
-      <button class="btn ghost" type="button" id="copy">Copy share link</button>
-    </form>
-    <div class="hint" id="capmsg"></div>
+  <div class="card" style="margin-top:26px">
+    <h3 style="margin-top:0">Put this calculator on your own site</h3>
+    <p class="hint" style="margin-bottom:10px">Free to embed, no attribution required beyond the visible footer. Every embed is a contextual link — which is how a tool travels.</p>
+    <textarea id="embed" rows="3" readonly style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font:13px/1.5 ui-monospace,Menlo,monospace;color:#374151">&lt;iframe src="https://rhakdkdl12341.github.io/sayso-widgets/kairoflow/index.html" style="width:100%;height:900px;border:0" title="MoR fee calculator"&gt;&lt;/iframe&gt;</textarea>
+    <p class="hint"><button class="btn" type="button" id="copyEmbed" style="background:#12141a;color:#fff;border:0;border-radius:9px;padding:9px 15px;font-size:14px;font-weight:600;cursor:pointer">Copy embed code</button> <span id="capmsg"></span></p>
   </div>
 
+  <h2>Six deep dives</h2>
+  <p>Each one takes a single platform, quotes its published rates, and runs the same engine on that platform's typical sale.</p>
+  <div class="next"><a href="gumroad-fees.html"><b>Gumroad fees</b><small>10% + 50¢, and what Discover's 30% replaces</small></a><a href="lemon-squeezy-fees.html"><b>Lemon Squeezy fees</b><small>5% + 50¢ plus surcharges — and the 2027 shutdown</small></a><a href="polar-fees.html"><b>Polar fees</b><small>Four plans, the $1,379 break-even and what each one keeps</small></a><a href="notion-marketplace-fees.html"><b>Notion Marketplace fees</b><small>8% + 40¢ and the 1% FX on payouts</small></a><a href="gumroad-vs-lemon-squeezy.html"><b>Gumroad vs Lemon Squeezy</b><small>The same $29 sale, side by side</small></a><a href="stripe-managed-payments-fees.html"><b>Stripe Managed Payments</b><small>3.5% + processing versus a classic MoR</small></a></div>
+
   <footer>
-    <p><b>Sources (checked Dec 2026):</b> Gumroad — 10% + $0.50 direct, 30% flat via Discover, plus card processing 2.9% + $0.30 (gumroad.com/pricing). Lemon Squeezy — 5% + $0.50 on the tax-inclusive total, +1.5% international card, +1.5% PayPal, +0.5% subscriptions; payouts 1% outside the US (docs.lemonsqueezy.com/help/getting-started/fees). Polar — Starter 5% + $0.50; Pro $20/mo 3.8% + $0.40; Growth $100/mo 3.6% + $0.35; Scale $400/mo 3.4% + $0.30; +1.5% non-US card (polar.sh/docs/merchant-of-record/fees). Notion Marketplace — 8% + $0.40 per transaction, 1% currency conversion (notion.com/help/selling-on-marketplace). Stripe direct — 2.9% + $0.30 card processing, you handle tax yourself.</p>
-    <p>Fees change. Every figure here is a published list price at the time of writing and is re-checked monthly; confirm on the provider's own page before you commit. This calculator is a model, not tax advice. No signup, no tracking, no data leaves your browser.</p>
+    <p><b>Sources, read 18 December 2026:</b>
+<a href="https://gumroad.com/pricing">Gumroad pricing</a> (10% + $0.50 direct, 30% via Discover, merchant of record since 1 Jan 2025) ·
+<a href="https://docs.lemonsqueezy.com/help/getting-started/fees">Lemon Squeezy fees</a> (5% + $0.50 on the tax-inclusive total, +1.5% non-US, +1.5% PayPal, +0.5% subscriptions, 1% non-US bank payouts) ·
+<a href="https://polar.sh/docs/merchant-of-record/fees">Polar fees</a> (Starter 5% + $0.50; Pro $20/mo 3.8% + $0.40; Growth $100/mo 3.6% + $0.35; Scale $400/mo 3.4% + $0.30; +1.5% non-US cards) ·
+<a href="https://www.notion.com/help/selling-on-marketplace">Notion Marketplace</a> (8% + $0.40 per transaction, 1% FX outside the US, $20 minimum payout, 14-day hold) ·
+<a href="https://stripe.com/managed-payments/pricing">Stripe Managed Payments pricing</a> (3.5% per transaction on top of standard processing) ·
+<a href="https://stripe.com/pricing">Stripe pricing</a> (2.9% + $0.30 domestic cards).</p>
+    <p>Fees change, and regional card pricing varies by merchant country. Every figure on this page is a published
+list price at the time it was checked; confirm on the provider's own page before you commit.
+This calculator is a model, not tax or legal advice. No signup, no tracking, no data leaves your browser.</p>
     <p>© 2026 KairoFlow Lab · an independent studio</p>
   </footer>
 </div>
-
-<script>
-(function(){
+<script>/* KairoFlow Lab — shared fee engine.
+   Every rate below is a published list price, re-checked 18 Dec 2026.
+   Fee base for merchant-of-record platforms = the tax-inclusive total the buyer pays.
+   Sources: gumroad.com/pricing · docs.lemonsqueezy.com/help/getting-started/fees ·
+            polar.sh/docs/merchant-of-record/fees · notion.com/help/selling-on-marketplace ·
+            stripe.com/managed-payments/pricing · stripe.com/pricing
+*/
+(function (global) {
   "use strict";
 
-  // ---- Platform fee model -------------------------------------------------
-  // All rates are published list prices (see footer sources).
-  // Fee base for MoR platforms = tax-inclusive total, which is the part most
-  // calculators get wrong.
-  const PLATFORMS = [
+  var PLATFORMS = [
     {
-      id:"gumroad", name:"Gumroad (direct link)", mor:true,
-      calc:function(total, ctx){
-        const platform = total*0.10 + 0.50;      // 10% + $0.50
-        const card = total*0.029 + 0.30;         // card processing
-        // both are actually deducted, so fold card into the platform bucket
-        return {platform: platform + card, card:0, intl:0, monthly:0, payout:0};
+      id: "gumroad", name: "Gumroad (direct link)", mor: true,
+      calc: function (total) {
+        // 10% + $0.50, processing included since the Jan 2025 MoR switch.
+        return { platform: total * 0.10 + 0.50, intl: 0, payout: 0, monthly: 0 };
       }
     },
     {
-      id:"gumroad-discover", name:"Gumroad (Discover feed)", mor:true,
-      calc:function(total){ return {platform: total*0.30, card:0, intl:0, monthly:0, payout:0}; }
-    },
-    {
-      id:"lemon", name:"Lemon Squeezy", mor:true,
-      calc:function(total, ctx){
-        let platform = total*0.05 + 0.50;
-        const intl = ctx.intl ? total*0.015 : 0;
-        const sub  = ctx.sub ? total*0.005 : 0;
-        return {platform: platform+sub, card:0, intl, monthly:0, payout:0};
+      id: "gumroad-discover", name: "Gumroad (Discover feed)", mor: true,
+      calc: function (total) {
+        // 30% flat replaces the 10% + $0.50 on Discover-sourced sales.
+        return { platform: total * 0.30, intl: 0, payout: 0, monthly: 0 };
       }
     },
     {
-      id:"polar-starter", name:"Polar — Starter (free)", mor:true,
-      calc:function(total, ctx){
-        return {platform: total*0.05 + 0.50, card:0,
-                intl: ctx.intl ? total*0.015 : 0, monthly:0, payout:0};
+      id: "lemon", name: "Lemon Squeezy", mor: true,
+      calc: function (total, ctx) {
+        var sub = ctx.sub ? total * 0.005 : 0;
+        return {
+          platform: total * 0.05 + 0.50 + sub,
+          intl: ctx.intl ? total * 0.015 : 0,
+          payout: 0, monthly: 0
+        };
       }
     },
     {
-      id:"polar-pro", name:"Polar — Pro ($20/mo)", mor:true,
-      calc:function(total, ctx){
-        return {platform: total*0.038 + 0.40, card:0,
-                intl: ctx.intl ? total*0.015 : 0, monthly:20, payout:0};
+      id: "polar-starter", name: "Polar · Starter (free)", mor: true,
+      calc: function (total, ctx) {
+        return { platform: total * 0.05 + 0.50, intl: ctx.intl ? total * 0.015 : 0, payout: 0, monthly: 0 };
       }
     },
     {
-      id:"notion", name:"Notion Marketplace", mor:true,
-      calc:function(total){
-        return {platform: total*0.08 + 0.40, card:0, intl:0, monthly:0, payout: total*0.01};
+      id: "polar-pro", name: "Polar · Pro ($20/mo)", mor: true,
+      calc: function (total, ctx) {
+        return { platform: total * 0.038 + 0.40, intl: ctx.intl ? total * 0.015 : 0, payout: 0, monthly: 20 };
       }
     },
     {
-      id:"stripe", name:"Stripe direct (you are the seller)", mor:false,
-      calc:function(total){
-        return {platform: total*0.029 + 0.30, card:0, intl:0, monthly:0, payout:0};
+      id: "polar-growth", name: "Polar · Growth ($100/mo)", mor: true,
+      calc: function (total, ctx) {
+        return { platform: total * 0.036 + 0.35, intl: ctx.intl ? total * 0.015 : 0, payout: 0, monthly: 100 };
+      }
+    },
+    {
+      id: "polar-scale", name: "Polar · Scale ($400/mo)", mor: true,
+      calc: function (total, ctx) {
+        return { platform: total * 0.034 + 0.30, intl: ctx.intl ? total * 0.015 : 0, payout: 0, monthly: 400 };
+      }
+    },
+    {
+      id: "notion", name: "Notion Marketplace", mor: true,
+      calc: function (total, ctx) {
+        return {
+          platform: total * 0.08 + 0.40,
+          intl: 0,
+          // 1% FX applies to creators paid out outside the US.
+          payout: ctx.nonUS ? total * 0.01 : 0,
+          monthly: 0
+        };
+      }
+    },
+    {
+      id: "stripe-mp", name: "Stripe Managed Payments", mor: true,
+      calc: function (total, ctx) {
+        // 3.5% MoR fee on the full amount including tax, on top of standard card pricing.
+        var card = total * 0.029 + 0.30;
+        var sub = ctx.sub ? total * 0.007 : 0;  // Stripe Billing pay-as-you-go
+        return { platform: total * 0.035 + card + sub, intl: ctx.intl ? total * 0.015 : 0, payout: 0, monthly: 0 };
+      }
+    },
+    {
+      id: "stripe", name: "Stripe direct (you are the seller)", mor: false,
+      calc: function (total, ctx) {
+        return { platform: total * 0.029 + 0.30, intl: ctx.intl ? total * 0.015 : 0, payout: 0, monthly: 0 };
       }
     }
   ];
 
-  const $ = function(id){ return document.getElementById(id); };
-  const money = function(n){
-    const s = (Math.round(n*100)/100).toFixed(2);
-    return "$" + s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-  };
-  const num = function(n, d){
-    return Number(n).toLocaleString(undefined, {maximumFractionDigits: d===undefined?0:d});
-  };
+  function money(n) {
+    var s = (Math.round(n * 100) / 100).toFixed(2);
+    var parts = s.split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return "$" + parts.join(".");
+  }
 
-  let lastResults = [];
+  function num(n, d) {
+    return Number(n).toLocaleString(undefined, { maximumFractionDigits: d === undefined ? 0 : d });
+  }
 
-  function compute(price, units, vat, intl, refundRate, sub){
-    const gross = price * units;
-    const totalPerSale = price * (1 + vat);   // what the buyer actually pays
-    const ctx = {vat:vat, intl:intl, sub:sub};
-    const refunds = refundRate/100;
+  /* o = {price, units, vat, intl, sub, nonUS, refund} */
+  function compute(o) {
+    var price = +o.price || 0;
+    var units = +o.units || 0;
+    var vat = +o.vat || 0;
+    var refunds = (+o.refund || 0) / 100;
+    var total = price * (1 + vat);
+    var tax = total - price;
+    var ctx = { intl: !!o.intl, sub: !!o.sub, nonUS: !!o.nonUS };
 
-    return PLATFORMS.map(function(p){
-      const f = p.calc(totalPerSale, ctx);
+    return PLATFORMS.map(function (p) {
+      var f = p.calc(total, ctx);
+      var extra = (f.intl || 0) + (f.payout || 0);
 
-      // Net per completed sale
-      let netPer;
-      if (p.mor){
-        // MoR keeps the tax, remits it, and charges fees on the tax-inclusive total
-        netPer = totalPerSale - (totalPerSale - price) - f.platform - f.intl - f.payout;
-      } else {
-        // You are the seller: you remit the tax yourself
-        netPer = price - f.platform;
-      }
+      var netPer = p.mor
+        ? total - tax - f.platform - extra      // MoR keeps and remits the tax
+        : price - f.platform - extra;           // you file and remit the tax yourself
 
-      // Refunds: the sale is reversed, but processing/platform fees are not fully returned.
-      // Conservative model: on a refunded sale you lose the fees already incurred.
-      const feePer = (totalPerSale - price) + f.platform + f.intl + f.payout;
-      const lossPerRefund = p.mor ? (feePer + (totalPerSale-price)*0) : f.platform;
-
-      const effectivePer = netPer - (refunds * lossPerRefund);
-      const monthly = effectivePer * units - f.monthly;
+      var feePer = (p.mor ? total - netPer : price - netPer);
+      var effectivePer = netPer - refunds * feePer;   // fees are not returned on a refund
+      var monthly = effectivePer * units - (f.monthly || 0);
 
       return {
-        id:p.id, name:p.name, mor:p.mor,
-        netPer: netPer,
-        effectivePer: effectivePer,
-        monthly: monthly,
-        feePer: (p.mor ? (totalPerSale - netPer) : (price - netPer)),
-        share: price>0 ? (effectivePer/price) : 0,
+        id: p.id, name: p.name, mor: p.mor,
+        netPer: netPer, effectivePer: effectivePer, feePer: feePer,
+        monthly: monthly, share: price > 0 ? effectivePer / price : 0,
         parts: f
       };
-    }).sort(function(a,b){ return b.monthly - a.monthly; });
+    }).sort(function (a, b) { return b.monthly - a.monthly; });
   }
 
-  function renderFees(){
-    const price = +$("price").value || 0;
-    const units = +$("units").value || 0;
-    const vat = +$("vat").value || 0;
-    const intl = +$("intl").value === 1;
-    const refund = +$("refund").value || 0;
-    const sub = $("sub").checked;
+  function readForm() {
+    var v = function (id) { var el = document.getElementById(id); return el ? el.value : undefined; };
+    var c = function (id) { var el = document.getElementById(id); return el ? el.checked : false; };
+    return {
+      price: +v("price"), units: +v("units"), vat: +v("vat"),
+      intl: v("intl") === "1", sub: c("sub"), nonUS: c("nonUS"),
+      refund: +v("refund")
+    };
+  }
 
-    $("refundv").textContent = refund.toFixed(1);
+  function breakdown(r, o) {
+    var total = o.price * (1 + o.vat);
+    var out = [];
+    out.push("Buyer pays <b>" + money(total) + "</b> (" + money(o.price) + " + " + Math.round(o.vat * 100) + "% tax)");
+    if (r.mor) {
+      out.push("Tax kept and remitted by the platform: <b>" + money(total - o.price) + "</b>");
+      out.push("Platform fee: <b>" + money(r.parts.platform) + "</b>");
+      if (r.parts.intl) out.push("International card surcharge: <b>" + money(r.parts.intl) + "</b>");
+      if (r.parts.payout) out.push("Payout / FX fee: <b>" + money(r.parts.payout) + "</b>");
+    } else {
+      out.push("<b>You</b> register for and remit " + money(total - o.price) + " of tax yourself");
+      out.push("Processing fee: <b>" + money(r.parts.platform) + "</b>");
+      if (r.parts.intl) out.push("International card surcharge: <b>" + money(r.parts.intl) + "</b>");
+    }
+    if (r.parts.monthly) out.push("Monthly plan fee: <b>" + money(r.parts.monthly) + "</b>");
+    out.push("Net per sale: <b>" + money(r.netPer) + "</b> · after " + (+o.refund || 0).toFixed(1) + "% refunds: <b>" + money(r.effectivePer) + "</b>");
+    out.push("At " + num(o.units) + " sales/month: <b>" + money(r.monthly) + "</b>");
+    return out.join("<br>");
+  }
 
-    const res = compute(price, units, vat, intl, refund, sub);
-    lastResults = res;
+  function render() {
+    var o = readForm();
+    var res = compute(o);
+    var focus = (global.KFL.focusId && res.filter(function (r) { return r.id === global.KFL.focusId; })[0]) || res[0];
 
-    const tbody = $("tbl").querySelector("tbody");
-    tbody.innerHTML = "";
-    const maxMonthly = Math.max.apply(null, res.map(function(r){ return Math.max(r.monthly,1); }));
+    var tbody = document.querySelector("#tbl tbody");
+    if (!tbody) return;
+    var maxMonthly = Math.max.apply(null, res.map(function (r) { return Math.max(r.monthly, 1); }));
 
-    res.forEach(function(r,i){
-      const tr = document.createElement("tr");
-      if (i===0) tr.className = "best";
-      tr.innerHTML =
-        '<td><b>'+r.name.replace("—","·")+'</b> <span class="pill '+(r.mor?'mor">MoR':'own">you file tax')+'</span></td>'+
-        '<td class="num">'+money(r.feePer)+'</td>'+
-        '<td class="num">'+money(r.effectivePer)+'</td>'+
-        '<td class="num"><b>'+money(r.monthly)+'</b></td>'+
-        '<td><div class="bar"><i style="width:'+Math.max(4,Math.round(r.share*100))+'%"></i></div>'+
-          '<small style="color:#6b7280">'+(r.share*100).toFixed(1)+'%</small></td>';
+    tbody.innerHTML = res.map(function (r, i) {
+      return '<tr class="' + (i === 0 ? "best " : "") + (r.id === focus.id ? "focus" : "") + '" data-id="' + r.id + '">' +
+        '<td><b>' + r.name + '</b> ' +
+          '<span class="pill ' + (r.mor ? "mor\">MoR" : "own\">you file tax") + '</span>' +
+          (r.id === focus.id ? ' <span class="pill this">this page</span>' : '') + '</td>' +
+        '<td class="num">' + money(r.feePer) + '</td>' +
+        '<td class="num">' + money(r.effectivePer) + '</td>' +
+        '<td class="num"><b>' + money(r.monthly) + '</b></td>' +
+        '<td><div class="bar"><i style="width:' + Math.max(4, Math.round(r.share * 100)) + '%"></i></div>' +
+          '<small style="color:#6b7280">' + (r.share * 100).toFixed(1) + '% of price</small></td>' +
+        '</tr>';
+    }).join("");
+
+    Array.prototype.forEach.call(tbody.querySelectorAll("tr"), function (tr) {
       tr.style.cursor = "pointer";
-      tr.addEventListener("click", function(){ showBreakdown(r, price, vat, intl, sub, units, refund); });
-      tbody.appendChild(tr);
-    });
-
-    const gross = price*units;
-    $("k-gross").textContent = money(gross);
-    $("k-best").textContent = money(res[0].monthly);
-    $("k-gap").textContent = money(res[0].monthly - res[res.length-1].monthly);
-
-    // Polar plan advice
-    const n = res.find(function(r){ return r.id==="polar-starter"; });
-    const pro = res.find(function(r){ return r.id==="polar-pro"; });
-    if (n && pro){
-      const diff = pro.monthly - n.monthly;
-      $("notePolar").textContent = diff > 0
-        ? "On these numbers, Polar Starter beats Polar Pro by " + money(diff) +
-          "/month. Pro starts paying off at roughly $1,379/month in sales."
-        : "Polar Pro beats Starter by " + money(-diff) +
-          "/month here, which is past its ~$1,379/month break-even.";
-    }
-    showBreakdown(res[0], price, vat, intl, sub, units, refund);
-  }
-
-  function showBreakdown(r, price, vat, intl, sub, units, refund){
-    const total = price*(1+vat);
-    const lines = [];
-    lines.push("Buyer pays <b>"+money(total)+"</b> ("+money(price)+" + "+Math.round(vat*100)+"% tax)");
-    if (r.mor){
-      lines.push("Tax remitted by the platform: <b>"+money(total-price)+"</b>");
-      lines.push("Platform fee: <b>"+money(r.parts.platform)+"</b>");
-      if (r.parts.intl) lines.push("International card surcharge: <b>"+money(r.parts.intl)+"</b>");
-      if (r.parts.payout) lines.push("Payout / FX fee: <b>"+money(r.parts.payout)+"</b>");
-    } else {
-      lines.push("<b>You</b> remit "+money(total-price)+" in tax — and you register to do it.");
-      lines.push("Card processing: <b>"+money(r.parts.platform)+"</b>");
-    }
-    if (r.parts.monthly) lines.push("Monthly plan fee: <b>"+money(r.parts.monthly)+"</b>");
-    lines.push("Net per sale: <b>"+money(r.netPer)+"</b> · after "+refund.toFixed(1)+"% refunds: <b>"+money(r.effectivePer)+"</b>");
-    lines.push("At "+num(units)+" sales/month: <b>"+money(r.monthly)+"</b>"+
-      (r.parts.monthly ? " (after the monthly fee)" : ""));
-    $("bd").innerHTML = lines.join("<br>");
-  }
-
-  // ---- Goal planner -------------------------------------------------------
-  function renderGoal(){
-    const goal = +$("goal").value || 0;
-    const price = +$("gprice").value || 1;
-    const platId = $("gplat").value;
-    const conv = (+$("conv").value || 1)/100;
-    const days = +$("days").value || 14;
-
-    $("convv").textContent = (+$("conv").value).toFixed(1);
-
-    const base = compute(price, 1, 0, true, 3, false);
-    const plat = base.find(function(r){ return r.id===platId; }) || base[0];
-    const netPer = Math.max(plat.effectivePer, 0.01);
-
-    const sales = Math.ceil(goal / netPer);
-    const visitors = Math.ceil(sales / conv);
-    $("g-units").textContent = num(sales);
-    $("g-visits").textContent = num(visitors);
-    $("g-day").textContent = num(Math.ceil(visitors/days));
-
-    const prices = [9,19,29,49,79,149,299];
-    const rows = prices.map(function(p){
-      const r = compute(p, 1, 0, true, 3, false).find(function(x){ return x.id===platId; }) || base[0];
-      const per = Math.max(r.effectivePer, 0.01);
-      const s = Math.ceil(goal/per);
-      const v = Math.ceil(s/conv);
-      return '<tr><td>$'+p+'</td><td class="num">'+money(per)+'</td><td class="num">'+num(s)+
-             '</td><td class="num">'+num(Math.ceil(v/days))+'</td></tr>';
-    });
-    $("gtbl").innerHTML = rows.join("");
-
-    $("gmsg").innerHTML =
-      "At $"+price+" you need <b>"+num(sales)+" sales</b> and <b>"+num(visitors)+" landing-page visits</b> "+
-      "to net "+money(goal)+" in "+days+" days — that is <b>"+num(Math.ceil(visitors/days))+" visitors per day</b>. "+
-      "Doubling the price roughly halves the traffic you need; doubling conversion halves it too. "+
-      "Traffic is the expensive half, which is why the price ladder matters more than the funnel.";
-  }
-
-  // ---- Tabs ---------------------------------------------------------------
-  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(t){
-    t.addEventListener("click", function(){
-      Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(x){ x.classList.remove("on"); });
-      Array.prototype.forEach.call(document.querySelectorAll(".panel"), function(x){ x.classList.remove("on"); });
-      t.classList.add("on");
-      $(t.dataset.panel).classList.add("on");
-      if (t.dataset.panel === "p-goal") renderGoal();
-      try { history.replaceState(null,"", "#" + t.dataset.panel.replace("p-","")); } catch(err) {}
-    });
-  });
-
-  // ---- Populate platform select ------------------------------------------
-  const sel = $("gplat");
-  PLATFORMS.forEach(function(p){
-    const o = document.createElement("option");
-    o.value = p.id; o.textContent = p.name;
-    sel.appendChild(o);
-  });
-  sel.value = "lemon";
-
-  ["price","units","vat","intl","refund","sub"].forEach(function(id){
-    $(id).addEventListener("input", renderFees);
-    $(id).addEventListener("change", renderFees);
-  });
-  ["goal","gprice","gplat","conv","days"].forEach(function(id){
-    $(id).addEventListener("input", renderGoal);
-    $(id).addEventListener("change", renderGoal);
-  });
-
-  // ---- Email capture (static prototype: store locally, wire to your ESP) --
-  $("cap").addEventListener("submit", function(e){
-    e.preventDefault();
-    const email = $("email").value.trim();
-    if (!email) return;
-    try { localStorage.setItem("kfl_morcalc_email", email); } catch(err){}
-    $("capmsg").textContent = "Saved. In production this posts to your email provider (Buttondown, ConvertKit, or a Formspree endpoint) — no backend needed.";
-  });
-
-  $("copy").addEventListener("click", function(){
-    const url = location.href;
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(url).then(function(){
-        $("capmsg").textContent = "Link copied — paste it anywhere.";
+      tr.addEventListener("click", function () {
+        var r = res.filter(function (x) { return x.id === tr.getAttribute("data-id"); })[0];
+        document.getElementById("bd").innerHTML = breakdown(r, o);
       });
-    } else {
-      $("capmsg").textContent = url;
-    }
-  });
+    });
 
-  // ---- Init --------------------------------------------------------------
-  renderFees();
-  renderGoal();
-  if (location.hash === "#goal"){
-    document.querySelector('.tab[data-panel="p-goal"]').click();
+    var gross = document.getElementById("k-gross");
+    if (gross) gross.textContent = money(o.price * (1 + o.vat) * o.units);
+    var net = document.getElementById("k-net");
+    if (net) net.textContent = money(focus.monthly);
+    var keep = document.getElementById("k-keep");
+    if (keep) keep.textContent = (focus.share * 100).toFixed(1) + "%";
+
+    var rv = document.getElementById("refundv");
+    if (rv) rv.textContent = (+o.refund || 0).toFixed(1);
+
+    var bd = document.getElementById("bd");
+    if (bd) bd.innerHTML = breakdown(focus, o);
+
+    var note = document.getElementById("noteBest");
+    if (note && res.length) {
+      note.textContent = "Highest monthly net here: " + res[0].name + " at " + money(res[0].monthly) +
+        ". Gap to the lowest option: " + money(res[0].monthly - res[res.length - 1].monthly) + " per month.";
+    }
   }
-})();
+
+  /* Price ladder built by the same engine, so the prose table and the
+     calculator can never disagree. Prices are pre-tax amounts. */
+  function ladder(tableId, platformId, prices) {
+    var table = document.getElementById(tableId);
+    if (!table) return;
+    prices = prices || [5, 9, 15, 29, 49, 99];
+
+    function pick(o) {
+      return compute(o).filter(function (r) { return r.id === platformId; })[0];
+    }
+
+    var head = '<thead><tr><th>Price</th>' +
+      '<th class="num">Fee · US card</th><th class="num">You keep</th><th class="num">Rate</th>' +
+      '<th class="num">Fee · 20% VAT, non-US card</th><th class="num">You keep</th><th class="num">Rate</th>' +
+      '</tr></thead>';
+
+    var rows = prices.map(function (p) {
+      var us = pick({ price: p, units: 1, vat: 0, intl: false, refund: 0, sub: false, nonUS: true });
+      var eu = pick({ price: p, units: 1, vat: 0.20, intl: true, refund: 0, sub: false, nonUS: true });
+      return '<tr><td><b>$' + p + '</b></td>' +
+        '<td class="num">' + money(us.feePer) + '</td>' +
+        '<td class="num">' + money(us.netPer) + '</td>' +
+        '<td class="num">' + (us.feePer / p * 100).toFixed(1) + '%</td>' +
+        '<td class="num">' + money(eu.feePer) + '</td>' +
+        '<td class="num">' + money(eu.netPer) + '</td>' +
+        '<td class="num">' + (eu.feePer / p * 100).toFixed(1) + '%</td>' +
+        '</tr>';
+    });
+
+    table.innerHTML = head + '<tbody>' + rows.join("") + '</tbody>';
+  }
+
+  function mount(cfg) {
+    cfg = cfg || {};
+    global.KFL.focusId = cfg.focus || null;
+
+    var set = function (id, val) { var el = document.getElementById(id); if (el !== null && val !== undefined) el.value = val; };
+    set("price", cfg.price);
+    set("units", cfg.units);
+    set("vat", cfg.vat);
+    set("intl", cfg.intl === false ? "0" : (cfg.intl === undefined ? undefined : "1"));
+    set("refund", cfg.refund);
+    var sub = document.getElementById("sub");
+    if (sub && cfg.sub !== undefined) sub.checked = !!cfg.sub;
+    var nonUS = document.getElementById("nonUS");
+    if (nonUS && cfg.nonUS !== undefined) nonUS.checked = !!cfg.nonUS;
+
+    ["price", "units", "vat", "intl", "refund", "sub", "nonUS"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("input", render);
+      el.addEventListener("change", render);
+    });
+    render();
+  }
+
+  global.KFL = {
+    PLATFORMS: PLATFORMS, compute: compute, money: money, num: num,
+    mount: mount, render: render, breakdown: breakdown, ladder: ladder, focusId: null
+  };
+})(window);
+</script>
+<script>
+  (function(){
+    "use strict";
+    var $ = function(id){ return document.getElementById(id); };
+
+    KFL.focusId = null;
+    KFL.render();
+
+    // ---- Tabs ----
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(t){
+      t.addEventListener("click", function(){
+        Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(x){ x.classList.remove("on"); });
+        Array.prototype.forEach.call(document.querySelectorAll(".panel"), function(x){ x.classList.remove("on"); });
+        t.classList.add("on");
+        $(t.dataset.panel).classList.add("on");
+        if (t.dataset.panel === "p-goal") renderGoal();
+        try { history.replaceState(null, "", "#" + t.dataset.panel.replace("p-", "")); } catch(err) {}
+      });
+    });
+
+    // ---- Goal planner ----
+    function renderGoal(){
+      var goal = +$("goal").value || 0;
+      var price = +$("gprice").value || 1;
+      var platId = $("gplat").value;
+      var conv = (+$("conv").value || 1) / 100;
+      var days = +$("days").value || 14;
+      $("convv").textContent = (+$("conv").value).toFixed(1);
+
+      function pick(p){
+        return KFL.compute({price:p, units:1, vat:0, intl:true, refund:3, sub:false, nonUS:true})
+                  .filter(function(r){ return r.id === platId; })[0];
+      }
+      var plat = pick(price);
+      if (!plat) return;
+      var netPer = Math.max(plat.effectivePer, 0.01);
+      var sales = Math.ceil(goal / netPer);
+      var visitors = Math.ceil(sales / conv);
+
+      $("g-units").textContent = KFL.num(sales);
+      $("g-visits").textContent = KFL.num(visitors);
+      $("g-day").textContent = KFL.num(Math.ceil(visitors / days));
+
+      var prices = [9,19,29,49,79,149,299];
+      $("gtbl").innerHTML = prices.map(function(p){
+        var r = pick(p);
+        var per = Math.max(r.effectivePer, 0.01);
+        var s = Math.ceil(goal / per);
+        var v = Math.ceil(s / conv);
+        return '<tr><td>$' + p + '</td><td class="num">' + KFL.money(per) + '</td><td class="num">' +
+               KFL.num(s) + '</td><td class="num">' + KFL.num(Math.ceil(v / days)) + '</td></tr>';
+      }).join("");
+
+      $("gmsg").innerHTML = "At $" + price + " you need <b>" + KFL.num(sales) + " sales</b> and <b>" +
+        KFL.num(visitors) + " landing-page visits</b> to net " + KFL.money(goal) + " in " + days +
+        " days — that is <b>" + KFL.num(Math.ceil(visitors / days)) + " visitors per day</b>. " +
+        "Doubling the price roughly halves the traffic you need; doubling conversion halves it too. " +
+        "Traffic is the expensive half, which is why the price ladder matters more than the funnel.";
+    }
+
+    KFL.PLATFORMS.forEach(function(p){
+      var o = document.createElement("option");
+      o.value = p.id; o.textContent = p.name;
+      $("gplat").appendChild(o);
+    });
+    $("gplat").value = "polar-starter";
+    ["goal","gprice","gplat","conv","days"].forEach(function(id){
+      $(id).addEventListener("input", renderGoal);
+      $(id).addEventListener("change", renderGoal);
+    });
+
+    $("copyEmbed").addEventListener("click", function(){
+      var t = $("embed");
+      t.select();
+      var done = function(){ $("capmsg").textContent = "Copied — paste it into any page."; };
+      if (navigator.clipboard) { navigator.clipboard.writeText(t.value).then(done, done); } else { try { document.execCommand("copy"); done(); } catch(e){} }
+    });
+
+    renderGoal();
+    if (location.hash === "#goal"){ document.querySelector('.tab[data-panel="p-goal"]').click(); }
+  })();
 </script>
 </body>
 </html>
